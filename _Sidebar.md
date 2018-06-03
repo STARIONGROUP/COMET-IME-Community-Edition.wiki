@@ -5,7 +5,7 @@
 
 # Architecture
 
-[[Overview|Architecture-Overview]]
+1. [[Overview|Architecture-Overview]]
 
 # ECSS-E-TM-10-25A
 1. [[Overview|ECSS-E-TM-10-25A]]
