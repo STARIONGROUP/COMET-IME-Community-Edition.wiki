@@ -4,6 +4,8 @@ The CDP4 implements it's own MVVM framework which is built on top of the popular
 
 > In order to work with the CDP4 MVVM framework it is neccesary to have a basic understanding of the MVVM design pattern, MEF and the ReactiveUI framework. Readers are invited to perform their own research on these topics.
 
+The CDP4 MVVM framework is based on the view-model first approach. In this approach, the View-Model is unaware of the View and the View is not responsible for creating or binding a View-Model to its DataContext. A View is constructed by the [[Navigation Service|Navigation#NavigationServices]] and the DataContext is set to the View-Model.
+
 # ViewModel Base Classes
 
 A view-models is used represent a [Thing](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) from the [CDP4 Data Model](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition/wiki/CDP4-Data-Model). View-Model classes in the CDP4 MVVM framework need to derive from one the view-model base classes.

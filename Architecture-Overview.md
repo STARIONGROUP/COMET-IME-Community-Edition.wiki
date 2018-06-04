@@ -10,6 +10,8 @@ The CDP4-IME is a [Windows Prensentation Framework](https://docs.microsoft.com/e
 
 > In some places some code-behind may be required, but it shall be kept to an absolute minimum.
 
+There is little that needs to be done in code-behind. There is little that cannot be solved with [[Converters]], Attached Properties, and (most importantly) Attached Behaviors.
+
 ## MVVM Pattern
 
 [MVVM](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) facilitates a separation of development of the graphical user interface – be it via a markup language or GUI code – from development of the business logic or back-end logic (the data model). There are three core components in the [MVVM](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/enterprise-application-patterns/mvvm) pattern: the model, the view, and the view model. Each serves a distinct purpose. At a high level, the view "knows about" the view model, and the view model "knows about" the model, but the model is unaware of the view-model, and the view-model is unaware of the view. Therefore, the view-model isolates the view from the model, and allows the model to evolve independently of the view.
