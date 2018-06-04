@@ -24,6 +24,4 @@ The [BrowserViewModelBase](https://github.com/RHEAGROUP/CDP4-IME-Community-Editi
 
 ## RowViewModelBase
 
-The [RowViewModelBase](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/RowViewModelBase.cs) class derives from [ViewModelBase](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/ViewModelBase.cs) and is used to represent a row in a list or treeview. Rows can be highlighted using the [HighlightEvent](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Events/HighlightEvent.cs) class. A row view-model can support in-line editing as well as navigation to a dialog. A row view-model can also be the start in a [[Drag-n-Drop]] operation
-
-
+The [RowViewModelBase](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/RowViewModelBase.cs) class derives from [ViewModelBase](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/ViewModelBase.cs) and is used to represent a row in a list or treeview. Rows can be highlighted using the [HighlightEvent](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Events/HighlightEvent.cs) class. A row view-model can support in-line editing as well as navigation to a dialog. [[Drag-n-Drop]] operations can be started from a row view-model.
