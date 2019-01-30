@@ -24,12 +24,6 @@ CDP4-IME [[development|Development-Environment]] is done using VS2015. The compl
 
 > Breaking changes are expected when upgrading.
 
-## Nunit
-
-The unit tests in the CDP4-IME test projects rely on [NUnit](http://nunit.org/) version 2.6.4. The tet projeccts needs to be updated to version 3+
-
-> Breaking changes are expected when upgrading.
-
 ## DevExpress
 
 CDP4-IME relies on the [DevExpress WPF UI Controls](https://www.devexpress.com/Products/NET/Controls/WPF/) version 15.2.7. This needs to be updated to the current version.
