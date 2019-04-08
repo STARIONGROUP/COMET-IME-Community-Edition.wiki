@@ -1,8 +1,8 @@
-## Visual Studio 2015
+## Visual Studio 2017
 
-The CDP4-IME is developed using Visual Studio 2015, this is an older version which can be downloaded from Microsoft [here](https://visualstudio.microsoft.com/vs/older-downloads/).
+The CDP4-IME is developed using Visual Studio 2017. The project files however are still using the Visual Studio 2015 csproj format.
 
-> An upgrade to VS2017 is part of the [[Roadmap]]
+> An upgrade to VS2017 project format is part of the [[Roadmap]]
 
 ## Nuget
 
