@@ -20,7 +20,7 @@ The CDP4-IME relies on the [PRISM 5](https://msdn.microsoft.com/en-us/library/gg
 
 ## VS2017
 
-CDP4-IME [[development|Development-Environment]] is done using VS2015. The complete solution needs to be moved to VS2017 and the .csproj files need to be updated to the VS2017 format.
+CDP4-IME [[development|Development-Environment]] is done using VS2017. The VS2015 .csproj files need to be updated to the VS2017 format.
 
 > Breaking changes are expected when upgrading.
 
