@@ -4,10 +4,58 @@ The CDP4 MVVM framework is based on the view-model first approach. View-Models a
 
 # NavigationServices
 
-The CDP4 MVVM framework provides 3 NavigationServices to navigate or open specific kinds of views.
+The CDP4 MVVM framework provides 3 NavigationServices to navigate or open specific kinds of viewmodel/view combinations.
 
-ThingDialogNavigationService
-PanelNavigationService
-DialogNavigationService
+  - PanelNavigationService
+  - ThingDialogNavigationService
+  - DialogNavigationService
+
+Each of these services implements a corresponding Interface and is injected using MEF.
+
+## PanelNavigationService
+
+The `PanelNavigationService` is used to navigate to so-called panels or browsers, these browsers are placed in a [[region|Regions]] in the [[shell|CDP4-IME-Shell]]. Typically these views contain a treelist, listview or canvas. The `Open` and `Close` method are used to navigate to a Panel, or to close the Panel. In order for a Panel or Browser to be opened and closed by the `PanelNavigationService` the view-model needs to implement the `IPanelViewModel` interface; the corresponding view needs to implement (in the code behind - .xaml.cs) the `IPanelView` interface and it beeds to be decorated with the `PanelViewExport` attribute to state in what [[region|Regions]] the view needs to be placed. The most frequent methods of the `PanelNavigationService` are:
+
+```cs
+
+/// <summary>
+/// Opens the view associated to the provided view-model
+/// </summary>
+/// <param name="viewModel">
+/// The <see cref="IPanelViewModel"/> for which the associated view needs to be opened
+/// </param>
+/// <param name="useRegionManager">
+/// A value indicating whether handling the opening of the view shall be message-based or not. In case it is
+/// NOT message-based, the <see cref="IRegionManager"/> handles opening and placement of the view.
+/// </param>
+/// <remarks>
+/// The data context of the view is the <see cref="IPanelViewModel"/>
+/// </remarks>
+void Open(IPanelViewModel viewModel, bool useRegionManager);
+
+/// <summary>
+/// Closes the <see cref="IPanelView"/> associated to the <see cref="IPanelViewModel"/>
+/// </summary>
+/// <param name="viewModel">
+/// The view-model that is to be closed.
+/// </param>
+/// <param name="useRegionManager">
+/// A value indicating whether handling the opening of the view shall be handled by the region manager. In case this region manager does not handle
+/// this it will be event-based using the <see cref="CDPMessageBus"/>.
+/// </param>
+void Close(IPanelViewModel viewModel, bool useRegionManager);
+
+```
+
+The `PanelNavigationService` is populated at startup by MEF. All the CDP4 plugings are inspected for classes that implement `IPanelViewModel` and `IPanelView`. 
+
+
+> More information coming soon
+
+## ThingDialogNavigationService
+
+> More information coming soon
+
+## DialogNavigationService
 
 > More information coming soon
