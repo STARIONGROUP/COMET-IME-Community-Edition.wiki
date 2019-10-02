@@ -26,6 +26,6 @@ CDP4-IME [[development|Development-Environment]] is done using VS2017. The VS201
 
 ## DevExpress
 
-CDP4-IME relies on the [DevExpress WPF UI Controls](https://www.devexpress.com/Products/NET/Controls/WPF/) version 15.2.7. This needs to be updated to the current version.
+CDP4-IME relies on the [DevExpress WPF UI Controls](https://www.devexpress.com/Products/NET/Controls/WPF/) version 15.2.19. This needs to be updated to the current version.
 
 > Breaking changes are expected when upgrading.
