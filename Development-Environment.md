@@ -1,8 +1,8 @@
 ## Visual Studio 2017
 
-The CDP4-IME is developed using Visual Studio 2017. The project files however are still using the Visual Studio 2015 csproj format.
+The CDP4-IME is developed using Visual Studio 2019. The project files however are still using the Visual Studio 2015 csproj format.
 
-> An upgrade to VS2017 project format is part of the [[Roadmap]]
+> An upgrade to VS2019 project format is part of the [[Roadmap]]
 
 ## Nuget
 

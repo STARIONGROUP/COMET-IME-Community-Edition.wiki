@@ -18,9 +18,9 @@ The CDP4-IME relies on the [PRISM 5](https://msdn.microsoft.com/en-us/library/gg
 
 > Breaking changes are expected when upgrading.
 
-## VS2017
+## VS2019
 
-CDP4-IME [[development|Development-Environment]] is done using VS2017. The VS2015 .csproj files need to be updated to the VS2017 format.
+CDP4-IME [[development|Development-Environment]] is done using VS2019. The VS2015 .csproj files need to be updated to the VS2019 format.
 
 > Breaking changes are expected when upgrading.
 
