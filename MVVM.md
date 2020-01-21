@@ -27,3 +27,24 @@ The [BrowserViewModelBase](https://github.com/RHEAGROUP/CDP4-IME-Community-Editi
 ## RowViewModelBase
 
 The [RowViewModelBase](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/RowViewModelBase.cs) class derives from [ViewModelBase](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/ViewModelBase.cs) and is used to represent a row in a list or treeview. Rows can be highlighted using the [HighlightEvent](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/master/CDP4Composition/Events/HighlightEvent.cs) class. A row view-model can support in-line editing as well as navigation to a dialog. [[Drag-n-Drop]] operations can be started from a row view-model.
+
+## `DisposableReactiveList<T>`
+
+The [DisposableReactiveList<T>](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition/blob/development/CDP4Composition/Mvvm/Types/DisposableReactiveList.cs) inherits [ReactiveList<T>](https://reactiveui.net/docs/handbook/obsolete/collections/reactive-list).
+This subclass should be used when the generic type implements the `IDisposable` interface.
+The purpose of the class is to force the developer to consider disposal of the items in the `ReactiveList<T>`.
+
+For example the RequirementsBrowser:  
+This is a treeview control that is built up via MVVM, according to properties in `RequirementBrowserViewModel` and it's child ViewModels.  
+Property `RequirementBrowserViewModel.ReqSpecificationRows` contains items of type `RequirementsSpecificationRowViewModel` which is implements `IDisposable`.  
+During the lifetime of the RequirementsBrowser view, instances of `RequirementsSpecificationRowViewModel` can be added and removed from the `RequirementBrowserViewModel.ReqSpecificationRows` property to reflect changes in the model, or to filter the UI.  
+When an instance of `RequirementsSpecificationRowViewModel` is removed from the `RequirementBrowserViewModel.ReqSpecificationRows` property, the instance of `RequirementsSpecificationRowViewModel` could somewhere in the code base be used in other properties/objects, for example in a Reactive Subscription.  
+This way the instance has an active reference and therefore it will not be finalized/garbage collected.  
+If the Reactive Subscription is based on a `CDPMessageBus` event, the Reactive Subscription will execute code when the event `CDPMessageBus` event is thrown.  
+This might not be what you want and as a developer you should be aware of the choice you have here and have the tools to handle this decision in a understandable/readable way.  
+This is where `DisposableReactiveList<T>` comes in.  
+This class overrides all default methods from `ReactiveList<T>` that are about removal of items and makes the obsolete, in a way that the code does not compile when you erroneously use it, or throws a `NotSupportedException` when it is being called (by Reflection).  
+Every overridden method is replaced by a [OriginalMethodName]AndDispose and a [OriginalMethodName]WithoutDispose method, which is well understandable/readable in de source code.  
+  
+So please use a `DisposableReactiveList<T>` for every generic type that implements IDisposable, even if it is not necessary (yet).  
+Forgetting to Dispose an instance could lead to Out-Of-Memory exceptions.  
