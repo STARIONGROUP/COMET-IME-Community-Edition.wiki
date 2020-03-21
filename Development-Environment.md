@@ -1,4 +1,4 @@
-## Visual Studio 2017
+## Visual Studio 2019
 
 The CDP4-IME is developed using Visual Studio 2019. The project files however are still using the Visual Studio 2015 csproj format.
 
@@ -11,5 +11,3 @@ Nuget is used to manage the CDP4-IME dependencies. These dependencies are availa
 ## DevExpress
 
 DevExpress is a commercial offering of UI controls. The CDP4-IME makes use of the [DevExpress WPF UI Controls](https://www.devexpress.com/Products/NET/Controls/WPF/).
-
-> An upgrade to the current version is part of the [[Roadmap]]
