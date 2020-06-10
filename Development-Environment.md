@@ -12,7 +12,7 @@ Nuget is used to manage the CDP4-IME dependencies. These dependencies are availa
 
 **Note 1: Solution will not build without configuring DevExpress NuGet feed.**
 
-**Note 2: DevExpress NuGet packages do not provide design time editing capability in Visual Studio. In order to work with DevExpress in Wpf, you need to have the DevExpress Component libraries installed localy as well via the regular installer method.**
+**Note 2: DevExpress NuGet packages do not provide design time editing capability in Visual Studio. In order to work with DevExpress in Wpf, you need to have the DevExpress Component libraries installed locally as well via the regular installer method.**
 
 DevExpress is a commercial offering of UI controls. The CDP4-IME makes use of the [DevExpress WPF UI Controls](https://www.devexpress.com/Products/NET/Controls/WPF/).
 
@@ -31,3 +31,10 @@ Although, you need to add your devexpress nuget feed to your global (not solutio
   </packageSources>
 </configuration>
 ```
+## CDP4Addin Development
+Debugging the CDP4Addin can be a bit difficult. CDP4AddinCE.dll needs to be registered using Microsoft's REGASM tool.
+Although registration happens automatically in Visual Studio during the MSBuild process, it can still be hard to get things to work. Especially in a 64 bit environment using the 64 bit version of Excel.
+You might a one time manual registration for this.
+When you are using 32 bit Excel: `"%Windir%\Microsoft.NET\Framework\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
+When you are using 64 bit Excel: `"%Windir%\Microsoft.NET\Framework64\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
+Be sure to run these commands in local Admin mode.
