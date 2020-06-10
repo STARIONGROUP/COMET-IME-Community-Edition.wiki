@@ -32,9 +32,14 @@ Although, you need to add your devexpress nuget feed to your global (not solutio
 </configuration>
 ```
 ## CDP4Addin Development
-Debugging the CDP4Addin can be a bit difficult. CDP4AddinCE.dll needs to be registered using Microsoft's REGASM tool.
-Although registration happens automatically in Visual Studio during the MSBuild process, it can still be hard to get things to work. Especially in a 64 bit environment using the 64 bit version of Excel.
+Debugging the CDP4Addin can be a bit difficult. 
+CDP4AddinCE.dll needs to be registered using Microsoft's REGASM tool.
+Although registration happens automatically in Visual Studio during the MSBuild process, it can still be hard to get things to work. 
+Especially in a 64 bit environment using the 64 bit version of Excel.
 You might a one time manual registration for this.
-When you are using 32 bit Excel: `"%Windir%\Microsoft.NET\Framework\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
-When you are using 64 bit Excel: `"%Windir%\Microsoft.NET\Framework64\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
+
+When you are using **32 bit Excel**: `"%Windir%\Microsoft.NET\Framework\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
+
+When you are using **64 bit Excel**: `"%Windir%\Microsoft.NET\Framework64\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
+
 Be sure to run these commands in local Admin mode.
