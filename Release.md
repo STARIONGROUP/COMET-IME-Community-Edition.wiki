@@ -1,0 +1,13 @@
+## Release
+
+A (pre)release of a Community Edition IME desktop application installer must be created by doing these steps:
+
+- Update your local development branch to the latest commit
+- Update master branch using the following commands:
+  1. `git checkout master`
+  2. `git rebase development`
+  3. `git push`
+- Tag the commit with the new version (for example `6.1.0` or `6.2.0-RC1`)
+- Click on the release tab of the [IME Github page](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) 
+- Click the `Draft new Release` button
+- Fill in all information and click "Publish release". Look at the previous release for the latest way of doing this.
