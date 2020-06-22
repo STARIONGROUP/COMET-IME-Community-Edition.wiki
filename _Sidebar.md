@@ -34,4 +34,4 @@
 1. [[Annex C]]
 
 # Deployment
-1. [[Pre-release]]
+1. [[Release]]
