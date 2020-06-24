@@ -2,10 +2,11 @@
 
 A (pre)release of a Community Edition IME desktop application installer must be created by doing these steps:
 
-Prerequisites:
+### Prerequisites:
 - Make sure the FileVersion and AssemblyVersion in the CDP4IME-CE project file are set correctly
 - Test both 32 bit and 64 bit installers in a non development environment (for example using HyperV)
 
+### Create Release:
 - Update your local development branch to the latest commit
 - Update master branch using the following commands:
   1. `git checkout master`
