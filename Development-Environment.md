@@ -42,4 +42,4 @@ When you are using **32 bit Excel**: `"%Windir%\Microsoft.NET\Framework\v4.0.303
 
 When you are using **64 bit Excel**: `"%Windir%\Microsoft.NET\Framework64\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
 
-Be sure to run these commands in local Admin mode.
+Be sure to run these commands in local Admin mode and the selected directory is the directory that contains CDP4AddinCE.dll.
