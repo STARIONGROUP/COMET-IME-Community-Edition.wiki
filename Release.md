@@ -14,7 +14,7 @@ A (pre)release of a Community Edition IME desktop application installer must be 
   3. `git push`
 - Tag the commit with the new version (for example `6.1.0` or `6.2.0-RC1`)
 - Build both installers, for example by using the Batch Build option in Visual Studio.
-- Add the version numbers to the MSI installer files (rename CDP4IME-CE.x64.msi to CDP4IME-CE.x64-x.x.x.msi, or CDP4IME-CE.x64-x.x.x-RCx.msi)
+- Add the version numbers to the MSI installer files (for example, rename `CDP4IME-CE.x64.msi` to `CDP4IME-CE.x64-x.x.x.msi`, or `CDP4IME-CE.x64-x.x.x-RCx.msi`)
 - Click on the release tab of the [IME Github page](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) 
 - Click the `Draft new Release` button
 - Fill in all information; Look at the previous release for the latest way of doing this.
