@@ -9,6 +9,7 @@ A (pre)release of a Community Edition IME desktop application installer must be 
   1. `git checkout master`
   2. `git rebase development`
   3. `git push`
+- Unit test the master branch in Release mode.
 - Tag the commit with the new version (for example `6.1.0` or `6.2.0-RC1`) in Git Extensions.
 - Build both installers, for example by using the Batch Build option in Visual Studio.
 - Add the version numbers to the MSI installer files (for example, rename `CDP4IME-CE.x64.msi` to `CDP4IME-CE.x64-x.x.x.msi`, or `CDP4IME-CE.x64-x.x.x-RCx.msi`)
