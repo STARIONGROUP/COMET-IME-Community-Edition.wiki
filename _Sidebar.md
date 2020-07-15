@@ -35,3 +35,4 @@
 
 # Deployment
 1. [[Release]]
+1. [[Installer]]
