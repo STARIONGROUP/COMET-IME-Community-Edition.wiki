@@ -18,4 +18,10 @@ A (pre)release of a Community Edition IME desktop application installer must be 
 - Click the `Draft new Release` button
 - Fill in all information; Look at the previous release for the latest way of doing this. Use the same tag as the tagged commit (for example `6.1.0` or `6.2.0-RC1`)
 - Upload the x86 and 64 bits versions of the installer**.
-- Publish the release as Draft and let someone else test the installers
+- Publish the release as Draft 
+- Test the basics of the installers: 
+    - Installation itself
+    - IME starts and all menu options load
+    - Connection to a server works
+    - Loading an engineeringmodel works
+    - Addin is visible in Excel
