@@ -25,3 +25,4 @@ A (pre)release of a Community Edition IME desktop application installer must be 
     - Connection to a server works
     - Loading an engineeringmodel works
     - Addin is visible in Excel
+    - Check if removed libraries are indeed removed after upgrading => No multiple versions of DevExpress files. Check for removed plugins.
