@@ -4,6 +4,7 @@ A (pre)release of a Community Edition IME desktop application installer must be 
 
 ### Create Release:
 - Update your local development branch to the latest commit
+- Make sure that removed plugins and libraries are taken care of in the installer project. See [the installer page](Installer) for information on that.
 - Make sure the FileVersion and AssemblyVersion in the CDP4IME-CE project file are set correctly. Commit and push to Development if not.
 - Update master branch using the following commands:
   1. `git checkout master`
