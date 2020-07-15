@@ -7,7 +7,7 @@ Newly added, or changed features, assemblies and files are handled the way we ar
 When a feature, assembly, or file has to be removed then extra steps are necessary.
 
 #### Removed Features
-If a feature is removed from the application, we need to change the Product.wxs file and delete features that have to be removed from the installer. Just remove the Feature tag completely. The runtime installer is capable of noticing that a component is not present anymore compared to the previously installed version and removes it after installation.
+If a feature is removed from the application, we need to change the Product.wxs file and delete features that have to be removed from the installer. Just remove the Feature tag completely. The runtime installer is capable of noticing that, compared to the current installation, a component is not present anymore and removes it after installation.
 
 #### Removed Assemblies/Files
 Assemblies and files are added to an installation by using ComponentGroups in multiple .wxs files.
