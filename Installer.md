@@ -16,4 +16,5 @@ Under the File element in the Component add [RemoveFile element](https://wixtool
 required attributes.
 
 Fortunately wildcards can be used for this in the [Name attribute](https://wixtoolset.org/documentation/manual/v3/xs/wix/simple_type_wildcardlongfilenametype.html). 
-To remove an old DevExpress version you could use this example: "<RemoveFile Id="DevExpress15" Name="DevExpress*15.6*.dll" On="both"/>".
+To remove an old DevExpress version you could use this example: 
+`<RemoveFile Id="DevExpress15" Name="DevExpress*15*.dll" On="both"/>`.
