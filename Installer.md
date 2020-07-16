@@ -1,5 +1,5 @@
 ## Installer
-As of new version > 6.0.0 the Community Edition IME desktop application's installer is capable of upgrading existing installations.
+As of new version > 6.0.1 the Community Edition IME desktop application's installer is capable of upgrading existing installations.
 A few extra steps are necessary during development and especially during the creation of a new Release.
 
 ### Specific upgrade changes in the installer:
