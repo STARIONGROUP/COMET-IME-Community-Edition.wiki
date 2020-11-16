@@ -36,12 +36,12 @@ The `CustomFilterOperatorHandler` is an abstract base class for all custom filte
 
 ### CustomFilterOperatorHandlerFactory
 The `CustomFilterOperatorHandlerFactory` is the final component that connects dots from XAML to business logic.
-This static class is used to get the dropdown/autocomplete data for a filter (in `FilterOperatorBehavior`) and to change the default filter operators list for a specific gridcolumn in the Custom Filter Editor Dialog.
+This static class is used to create `??????FilterOperatorHandler`.
 
 ### Implementing
 So, you add the name of your custom filter editor handler in `CustomFilterOperatorType`.
-Then you create the `??????FilterOperatorHandler` class where you add/remove operators, register custom functions to the DevExpress FilterCriteria options and and define the business logic how to fill the dropdown/autocomplete in the filter UI.
+Then you create the `??????FilterOperatorHandler` class where you add/remove operators, register custom functions to the DevExpress FilterCriteria options and define the business logic for filling the dropdown/autocomplete in the filter UI.
 Examples can be found in the `CategoryFilterOperatorHandler` class.
-The last step is change the `CustomFilterOperatorHandlerFactory` so an instance of your `??????FilterOperatorHandler` cna be instanciated by the `CustomFilterOperatorType`.
+The last step is add code to the `CustomFilterOperatorHandlerFactory.CreateFilterOperatorHandler` method, so an instance of your `??????FilterOperatorHandler` can be instanciated according to the `CustomFilterOperatorType`.
 
 In `CreateFilterOperatorHandler` add code where you instanciate the `??????FilterOperatorHandler` class for the specific `CustomFilterOperatorType`.
