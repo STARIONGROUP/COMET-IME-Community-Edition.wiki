@@ -47,6 +47,12 @@ void Close(IPanelViewModel viewModel, bool useRegionManager);
 
 ```
 
+Another method is also available: `OpenExistingOrOpen`.
+Sometimes a view and view-model stay in memory even when it isn't visible.
+When that happens, the logic of closing a panel will be the responsibility of another class, not the `PanelNavigationService`.
+When this method is used and the view-model is already in the `PanelNavigationService`'s cache (`ViewModelViewPairs` property), then a `NavigationPanelEvent` will be sent to the `CDPMessageBus`. The other class will then be able to handle re-opening of the view.
+If the view-model is not found in the `PanelNavigationService`'s cache (`ViewModelViewPairs` property), then a normal `Open` action will be performed.
+
 The `PanelNavigationService` is populated at startup by MEF. All the CDP4 plugings are inspected for classes that implement `IPanelViewModel` and `IPanelView`. 
 
 
