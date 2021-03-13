@@ -26,7 +26,7 @@ It does however show in the Custom Filter Dialog, because every column is automa
 ## Create a FilterOperatorHandler
 In the XAML example the `CustomFilterOperatorType` was mentioned.
 That is the heart of the business logic for the custom filter operator.
-In CDP4Composition there are 3 classes that are important when you create a custom filter operator:
+In COMETComposition there are 3 classes that are important when you create a custom filter operator:
 
 ### CustomFilterOperatorType
 This is an `enum`, that contains all available custom filter editor types. The `FilterOperatorBehavior.CustomFilterOperatorType` property is of type `CustomFilterOperatorType`, so that's the way to link a specific column in XAML to a custom filter editor.

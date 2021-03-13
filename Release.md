@@ -21,9 +21,9 @@ A (pre)release of a Community Edition IME desktop application installer must be 
 - Unit test the master branch in Release mode.
 - Tag the commit with the new version (for example `6.1.0` or `6.2.0-RC1`) in Git Extensions.
 - Build both installers, for example by using the Batch Build option in Visual Studio.
-- Add the version numbers to the MSI installer files (for example, rename `CDP4IME-CE.x64.msi` to `CDP4IME-CE.x64-x.x.x.msi`, or `CDP4IME-CE.x64-x.x.x-RCx.msi`)
+- Add the version numbers to the MSI installer files (for example, rename `COMETIME-CE.x64.msi` to `COMETIME-CE.x64-x.x.x.msi`, or `COMETIME-CE.x64-x.x.x-RCx.msi`)
 - Test both 32 bit and 64 bit installers in a non development environment (for example using HyperV)
-- Click on the release tab of the [IME Github page](https://github.com/RHEAGROUP/CDP4-IME-Community-Edition) 
+- Click on the release tab of the [IME Github page](https://github.com/RHEAGROUP/COMET-IME-Community-Edition) 
 - Click the `Draft new Release` button
 - Fill in all information; Look at the previous release for the latest way of doing this. Use the same tag as the tagged commit (for example `6.1.0` or `6.2.0-RC1`)
 - Upload the x86 and 64 bits versions of the installer**.

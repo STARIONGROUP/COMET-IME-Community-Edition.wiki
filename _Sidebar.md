@@ -13,10 +13,10 @@
 
 # Shell Applications
 
-1. [[CDP4-IME Shell|CDP4-IME-Shell]]
-1. [[CDP4 Addin Shell|CDP4-Addin-Shell]]
+1. [[COMET-IME Shell|COMET-IME-Shell]]
+1. [[COMET Addin Shell|COMET-Addin-Shell]]
 
-# CDP4 Composition
+# COMET Composition
 
 1. [[MVVM]]
 1. [[Navigation]]

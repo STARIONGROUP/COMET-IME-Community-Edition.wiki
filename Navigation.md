@@ -1,10 +1,10 @@
 # ViewModel first
 
-The CDP4 MVVM framework is based on the view-model first approach. View-Models are instianted in the application and later bound to a corresponding View. The different NavigationServices are responsible for constructing a View and properly setting the DataContext.
+The COMET MVVM framework is based on the view-model first approach. View-Models are instianted in the application and later bound to a corresponding View. The different NavigationServices are responsible for constructing a View and properly setting the DataContext.
 
 # NavigationServices
 
-The CDP4 MVVM framework provides 3 NavigationServices to navigate or open specific kinds of viewmodel/view combinations.
+The COMET MVVM framework provides 3 NavigationServices to navigate or open specific kinds of viewmodel/view combinations.
 
   - PanelNavigationService
   - ThingDialogNavigationService
@@ -14,7 +14,7 @@ Each of these services implements a corresponding Interface and is injected usin
 
 ## PanelNavigationService
 
-The `PanelNavigationService` is used to navigate to so-called panels or browsers, these browsers are placed in a [[region|Regions]] in the [[shell|CDP4-IME-Shell]]. Typically these views contain a treelist, listview or canvas. The `Open` and `Close` method are used to navigate to a Panel, or to close the Panel. In order for a Panel or Browser to be opened and closed by the `PanelNavigationService` the view-model needs to implement the `IPanelViewModel` interface; the corresponding view needs to implement (in the code behind - .xaml.cs) the `IPanelView` interface and it beeds to be decorated with the `PanelViewExport` attribute to state in what [[region|Regions]] the view needs to be placed. The most frequent methods of the `PanelNavigationService` are:
+The `PanelNavigationService` is used to navigate to so-called panels or browsers, these browsers are placed in a [[region|Regions]] in the [[shell|COMET-IME-Shell]]. Typically these views contain a treelist, listview or canvas. The `Open` and `Close` method are used to navigate to a Panel, or to close the Panel. In order for a Panel or Browser to be opened and closed by the `PanelNavigationService` the view-model needs to implement the `IPanelViewModel` interface; the corresponding view needs to implement (in the code behind - .xaml.cs) the `IPanelView` interface and it beeds to be decorated with the `PanelViewExport` attribute to state in what [[region|Regions]] the view needs to be placed. The most frequent methods of the `PanelNavigationService` are:
 
 ```cs
 
@@ -53,7 +53,7 @@ When that happens, the logic of closing a panel will be the responsibility of an
 When this method is used and the view-model is already in the `PanelNavigationService`'s cache (`ViewModelViewPairs` property), then a `NavigationPanelEvent` will be sent to the `CDPMessageBus`. The other class will then be able to handle re-opening of the view.
 If the view-model is not found in the `PanelNavigationService`'s cache (`ViewModelViewPairs` property), then a normal `Open` action will be performed.
 
-The `PanelNavigationService` is populated at startup by MEF. All the CDP4 plugings are inspected for classes that implement `IPanelViewModel` and `IPanelView`. 
+The `PanelNavigationService` is populated at startup by MEF. All the COMET plugings are inspected for classes that implement `IPanelViewModel` and `IPanelView`. 
 
 
 > More information coming soon

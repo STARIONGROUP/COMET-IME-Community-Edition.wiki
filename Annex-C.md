@@ -5,7 +5,7 @@
 * [[JSON REST API|Annex-C#json-rest-api]]
 * [[JSON Exchange File Format|Annex-C#file-based-exchange]]
 
-> The CDP4 is fully compliant with the standard. The CDP4-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The CDP4 Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api]], of which the [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) are an implementation. The [CDP4 Web Services](https://github.com/RHEAGROUP/CDP4-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange]].
+> COMET is fully compliant with the standard. The COMET-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The COMET Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api]], of which the [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) are an implementation. The [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange]].
 
 ## JSON REST API
 
@@ -13,7 +13,7 @@ The JSON REST API is a particular flavor of REST. Two HTTP verbs are supported: 
 
 ### GET requests
 
-In order to retrieve data from a server a GET request must be performed. A GET request is performed along the [[containment hierarchy|CDP4-Data-Model#containment]] specified by Annex A. Annex A provides two so-called `TopContainer` classes, the `SiteDirectory` and `EngineeringModel`. The GET requests can only be performed on either the `SiteDirectory` and `EngineeringModel` URI's. The subsequent parts of the URI follow the [[aggregate composition|CDP4-Data-Model#containment]] properties of Annex A. To GET a specific `Thing` the unique identifier, represented by the `{iid}` token, needs to be specified as well. The `{iid}` token must be a valid [UUID](http://www.ietf.org/rfc/rfc4122.txt) version 4.
+In order to retrieve data from a server a GET request must be performed. A GET request is performed along the [[containment hierarchy|COMET-Data-Model#containment]] specified by Annex A. Annex A provides two so-called `TopContainer` classes, the `SiteDirectory` and `EngineeringModel`. The GET requests can only be performed on either the `SiteDirectory` and `EngineeringModel` URI's. The subsequent parts of the URI follow the [[aggregate composition|COMET-Data-Model#containment]] properties of Annex A. To GET a specific `Thing` the unique identifier, represented by the `{iid}` token, needs to be specified as well. The `{iid}` token must be a valid [UUID](http://www.ietf.org/rfc/rfc4122.txt) version 4.
 
 | nr. | Method | Request | Notes |
 |---- | ------ | ----- | ------- |

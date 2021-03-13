@@ -1,4 +1,4 @@
-The CDP4-IME solution contains multiple projects in which the complete application is developed. It contains various plugins, support libraries, the 2 shell applications and a Wix installer.
+The COMET-IME solution contains multiple projects in which the complete application is developed. It contains various plugins, support libraries, the 2 shell applications and a Wix installer.
 
 # Support Libraries
 

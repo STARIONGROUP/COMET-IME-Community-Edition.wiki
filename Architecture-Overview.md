@@ -1,12 +1,12 @@
 # Introduction
 
-The CDP4-IME is a modular application. Plugins are used to add/remove functionality to and from the application. The [PRISM 5](https://msdn.microsoft.com/en-us/library/gg406140.aspx) framework from Microsoft is used to provide this capability. This modular aproach requires a Shell application that loads the plugins at startup. The CDP4-IME provides both a desktop application and Microsoft Excel integration, for each of these there is a shell.
+The COMET-IME is a modular application. Plugins are used to add/remove functionality to and from the application. The [PRISM 5](https://msdn.microsoft.com/en-us/library/gg406140.aspx) framework from Microsoft is used to provide this capability. This modular aproach requires a Shell application that loads the plugins at startup. The COMET-IME provides both a desktop application and Microsoft Excel integration, for each of these there is a shell.
 
 # WPF and the MVVM Pattern
 
 ## WPF
 
-The CDP4-IME is a [Windows Prensentation Framework](https://docs.microsoft.com/en-us/visualstudio/designers/introduction-to-wpf) (WPF). WPF is a UI framework that creates desktop client applications. The WPF development platform supports a broad set of application development features, including an application model, resources, controls, graphics, layout, data binding, documents, and security. WPF uses the Extensible Application Markup Language (XAML) to provide a declarative model for application programming. Even though WPF supports a programming technique called [Code Behind](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/code-behind-and-xaml-in-wpf) to implement GUI behavior, this is **NOT** being used for CDP4-IME development. Instead the Model-View-VewModel (MVVM) design pattern is used to implement the behavior that is associated to a GUI element, also called a *View*.
+The COMET-IME is a [Windows Prensentation Framework](https://docs.microsoft.com/en-us/visualstudio/designers/introduction-to-wpf) (WPF). WPF is a UI framework that creates desktop client applications. The WPF development platform supports a broad set of application development features, including an application model, resources, controls, graphics, layout, data binding, documents, and security. WPF uses the Extensible Application Markup Language (XAML) to provide a declarative model for application programming. Even though WPF supports a programming technique called [Code Behind](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/code-behind-and-xaml-in-wpf) to implement GUI behavior, this is **NOT** being used for COMET-IME development. Instead the Model-View-VewModel (MVVM) design pattern is used to implement the behavior that is associated to a GUI element, also called a *View*.
 
 > In some places some code-behind may be required, but it shall be kept to an absolute minimum.
 
@@ -18,7 +18,7 @@ There is little that needs to be done in code-behind. There is little that canno
 
 ### View
 
-The view is responsible for defining the structure, layout, and appearance of what the user sees on screen. In the CDP4-IME views are defined using XAML. View elements, such as Buttons, Text Fields, TreeViews etc. can be *bound* to properties of a view-model. Data binding can be used to populate the contents of a GUI element, update an underlying view-model property or handle the click-event of a button. For a good overview of data-banding read the [data-binding-overview](https://docs.microsoft.com/en-us/dotnet/framework/wpf/data/data-binding-overview) page.
+The view is responsible for defining the structure, layout, and appearance of what the user sees on screen. In the COMET-IME views are defined using XAML. View elements, such as Buttons, Text Fields, TreeViews etc. can be *bound* to properties of a view-model. Data binding can be used to populate the contents of a GUI element, update an underlying view-model property or handle the click-event of a button. For a good overview of data-banding read the [data-binding-overview](https://docs.microsoft.com/en-us/dotnet/framework/wpf/data/data-binding-overview) page.
 
 ### View-Model
 
@@ -30,4 +30,4 @@ Each view model provides data from a model in a form that the view can easily co
 
 Model classes are non-visual classes that encapsulate the app's data. Therefore, the model can be thought of as representing the app's domain model, which usually includes a data model along with business and validation logic.
 
-The domain model of the CDP4 is the [[ECSS-E-TM-10-25 Annex A|ECSS-E-TM-10-25A-Annex-A]] master model. The POCO classes represent the domain model and are exposed through the [CDP4-SDK-Community-Edition](https://github.com/RHEAGROUP/CDP4-SDK-Community-Edition).
+The domain model of the COMET is the [[ECSS-E-TM-10-25 Annex A|ECSS-E-TM-10-25A-Annex-A]] master model. The POCO classes represent the domain model and are exposed through the [COMET-SDK-Community-Edition](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition).
