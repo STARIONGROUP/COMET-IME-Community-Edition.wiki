@@ -22,7 +22,7 @@ The [DialogViewModelBase](https://github.com/RHEAGROUP/COMET-IME-Community-Editi
 
 ## BrowserViewModelBase
 
-The [BrowserViewModelBase](https://github.com/RHEAGROUP/COMET-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/BrowserViewModelBase.cs) class derives from [ViewModelBase](https://github.com/RHEAGROUP/COMET-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/ViewModelBase.cs) and is used to represent a browser that displays a list or treeview of `Things` that are contained by the `Thing` the view-model represents. From this view-model existing `Things` can be selected and then be inspected, edited or deleted. Browsers usually also support adding new `Things`. Context menu's are loaded and displayed to the user based on right-mouse-click interactions.
+The [BrowserViewModelBase](https://github.com/RHEAGROUP/COMET-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/BrowserViewModelBase.cs) class derives from [ViewModelBase](https://github.com/RHEAGROUP/COMET-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/ViewModelBase.cs) and is used to represent a browser that displays a list or treeview of `Things` that are contained by the `Thing` the view-model represents. From this view-model existing `Things` can be selected and then be inspected, edited or deleted. Browsers usually also support adding new `Things`. Context menus are loaded and displayed to the user based on right-mouse-click interactions.
 
 ## RowViewModelBase
 
