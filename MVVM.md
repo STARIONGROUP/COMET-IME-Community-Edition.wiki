@@ -8,7 +8,7 @@ The COMET MVVM framework is based on the view-model first approach. In this appr
 
 # ViewModel Base Classes
 
-A view-models is used represent a [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) from the [COMET Data Model](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/COMET-Data-Model). View-Model classes in the COMET MVVM framework need to derive from one the view-model base classes.
+A view-model is used to represent a [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) from the [COMET Data Model](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/COMET-Data-Model). View-Model classes in the COMET MVVM framework need to derive from one the view-model base classes.
 
 ## ViewModelBase
 
