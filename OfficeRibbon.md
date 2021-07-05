@@ -1,6 +1,6 @@
 ## Introduction
 
-The COMET Office Addin is developed using the NetOffice .NET Wrapper Assemblies for accessing MS Office applications. The COMAddin class provides extension points to implement the IDTExtensibility2, Office.IRibbonExtensibility, and Office.ICustomTaskPaneConsumer interfaces. The OfficeRibbon is is customized using the `Office.IRibbonExtensibility` interface. The `Office.IRibbonExtensibility` interface loads the XML markup, either from an XML customization file or from XML markup embedded in the procedure, that customizes the Ribbon user interface.
+The COMET Office Addin is developed using the NetOffice .NET Wrapper Assemblies for accessing MS Office applications. The COMAddin class provides extension points to implement the IDTExtensibility2, Office.IRibbonExtensibility, and Office.ICustomTaskPaneConsumer interfaces. The OfficeRibbon is customized using the `Office.IRibbonExtensibility` interface. The `Office.IRibbonExtensibility` interface loads the XML markup, either from an XML customization file or from XML markup embedded in the procedure, that customizes the Ribbon user interface.
 
 ## Customizing the Office Ribbon
 
