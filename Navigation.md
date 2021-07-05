@@ -14,7 +14,7 @@ Each of these services implements a corresponding Interface and is injected usin
 
 ## PanelNavigationService
 
-The `PanelNavigationService` is used to navigate to so-called panels or browsers, these browsers are placed in a [[region|Regions]] in the [[shell|COMET-IME-Shell]]. Typically these views contain a treelist, listview or canvas. The `Open` and `Close` method are used to navigate to a Panel, or to close the Panel. In order for a Panel or Browser to be opened and closed by the `PanelNavigationService` the view-model needs to implement the `IPanelViewModel` interface; the corresponding view needs to implement (in the code behind - .xaml.cs) the `IPanelView` interface and it beeds to be decorated with the `PanelViewExport` attribute to state in what [[region|Regions]] the view needs to be placed. The most frequent methods of the `PanelNavigationService` are:
+The `PanelNavigationService` is used to navigate to so-called panels or browsers, these browsers are placed in a [[region|Regions]] in the [[shell|COMET-IME-Shell]]. Typically these views contain a treelist, listview or canvas. The `Open` and `Close` methods are used to navigate to a Panel, or to close the Panel. In order for a Panel or Browser to be opened and closed by the `PanelNavigationService` the view-model needs to implement the `IPanelViewModel` interface; the corresponding view needs to implement (in the code behind - .xaml.cs) the `IPanelView` interface and it beeds to be decorated with the `PanelViewExport` attribute to state in what [[region|Regions]] the view needs to be placed. The most frequent methods of the `PanelNavigationService` are:
 
 ```cs
 
