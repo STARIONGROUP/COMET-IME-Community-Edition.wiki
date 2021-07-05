@@ -4,7 +4,7 @@ COMET is the RHEA Group Concurrent Design Solution that allows a team of enginee
 
 ### Plugins
 
-The COMET-IME makes use of a plugin framework. The plugins provide the end-user functionality and are loaded at run-time. Te following plugins are included in the Community Edition:
+The COMET-IME makes use of a plugin framework. The plugins provide the end-user functionality and are loaded at run-time. The following plugins are included in the Community Edition:
 
   - Built-in Rules: a plugin that provides the entry point to load custom rules to validate a model. Developers are encouraged to create rule checking components that can be loaded by this plugin.
   - Log Info: displays log statements in the desktop application.
