@@ -1,8 +1,6 @@
 ## Visual Studio 2019
 
-The COMET-IME is developed using Visual Studio 2019. The project files however are still using the Visual Studio 2015 csproj format.
-
-> An upgrade to VS2019 project format is part of the [[Roadmap]]
+The COMET-IME is developed using Visual Studio 2019.
 
 ## Nuget
 

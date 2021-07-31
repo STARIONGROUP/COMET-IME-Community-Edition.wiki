@@ -9,6 +9,3 @@ The COMET-SDK is a C# implementation of Annex A and Annex C. The majority of the
 ## Data Model
 
 The _Data Model_ is structured as a true object-oriented ontology-like class hierarchy. It is limited to a single inheritance in the main class generalization / specialization tree. There is one root abstract class from which all classes derive, this class is called [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/COMETCommon/Poco/Thing.cs). Even though the UML model makes use of multiple-inheritance, the _extra_ super classes in these cases are annotated with the _Mixin_ stereotype. In implementations such as the COMET-SDK _Mixin_ classes are implemented as Interfaces.
-
-
-

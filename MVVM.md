@@ -44,7 +44,7 @@ If the Reactive Subscription is based on a `CDPMessageBus` event, the Reactive S
 This might not be what you want and as a developer you should be aware of the choice you have here and have the tools to handle this decision in a understandable/readable way.  
 This is where `DisposableReactiveList<T>` comes in.  
 This class overrides all default methods from `ReactiveList<T>` that are about removal of items and makes the obsolete, in a way that the code does not compile when you erroneously use it, or throws a `NotSupportedException` when it is being called (by Reflection).  
-Every overridden method is replaced by a [OriginalMethodName]AndDispose and a [OriginalMethodName]WithoutDispose method, which is well understandable/readable in de source code.  
+Every overridden method is replaced by a [OriginalMethodName]AndDispose and a [OriginalMethodName]WithoutDispose method, which is well understandable/readable in de source code.
   
 So please use a `DisposableReactiveList<T>` for every generic type that implements IDisposable, even if it is not necessary (yet).  
 Forgetting to Dispose an instance could lead to Out-Of-Memory exceptions.  
