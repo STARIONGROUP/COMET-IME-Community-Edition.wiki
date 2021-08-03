@@ -10,7 +10,7 @@ Nuget is used to manage the COMET-IME dependencies. These dependencies are avail
 
 **Note 1: Solution will not build without configuring DevExpress NuGet feed.**
 
-**Note 2: DevExpress NuGet packages do not provide design time editing capability in Visual Studio. In order to work with DevExpress in Wpf, you need to have the DevExpress Component libraries installed locally as well via the regular installer method.**
+**Note 2: The DevExpress Component libraries must be installed using the DevExpress installer. This provides both design time editing capability in Visual Studio and registers the components in the GAC which is required for Addin development and debugging.**
 
 DevExpress is a commercial offering of UI controls. The COMET-IME makes use of the [DevExpress WPF UI Controls](https://www.devexpress.com/Products/NET/Controls/WPF/).
 
@@ -30,14 +30,14 @@ Although, you need to add your devexpress nuget feed to your global (not solutio
 </configuration>
 ```
 ## COMET Addin Development
-Debugging the COMET Addin can be a bit difficult. 
-CDP4AddinCE.dll needs to be registered using Microsoft's REGASM tool.
-Although registration happens automatically in Visual Studio during the MSBuild process, it can still be hard to get things to work. 
-Especially in a 64 bit environment using the 64 bit version of Excel.
-You might need a one time manual registration for this.
+
+In order to perform Addin development the following needs to be done:
+- Make sure the DevExpress components are installed using the DevExpress installer. This will place the components in the Global Assembly Cache (GAC) which is required for the Addin to function properly.
+- Run Visual Studio as Administrator and build the complete solution. Running Visual Studio as administrator is required to register the addin in the windows registry
+- Once built, Register the CDP4AddinCE.dll using Microsoft's REGASM tool. Make sure to use either the 32 or 64 bit tool depending on the bitness of your Microsoft Office installation
 
 When you are using **32 bit Excel**: `"%Windir%\Microsoft.NET\Framework\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
 
 When you are using **64 bit Excel**: `"%Windir%\Microsoft.NET\Framework64\v4.0.30319\regasm" "CDP4AddinCE.dll" /tlb /codebase`
 
-Be sure to run these commands in local Admin mode and the selected directory is the directory that contains CDP4AddinCE.dll.
+Be sure to run these commands in local Admin mode and the selected directory is the directory that contains CDP4AddinCE.dll
