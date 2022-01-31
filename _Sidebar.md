@@ -3,6 +3,7 @@
 1. [[Documentation]] Overview
 1. [[Development Environment|Development-Environment]]
 1. [[Roadmap]]
+1. [[Troubleshooting]]
 
 # Architecture
 
