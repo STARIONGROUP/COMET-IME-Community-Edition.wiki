@@ -2,7 +2,7 @@ The following items are high level improvements to the COMET-IME that are planne
 
 ## Dotnet 4.5.2
 
-The version of the .NET framework used by the COMET-IME is `4.5.2`. This needs to be upgrade to a more recent version, preferably .NET Core.
+The version of the .NET framework used by the COMET-IME is `4.8`. This needs to be upgrade to a more recent version, preferably .NET Core.
 
 > Breaking changes are expected when upgrading.
 
