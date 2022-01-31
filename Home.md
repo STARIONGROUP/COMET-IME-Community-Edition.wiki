@@ -33,6 +33,7 @@ The COMET-IME shell, excel integration and the various plugins contained in the 
 ## Documentation
 
 [[Documentation]]
+[[Troubleshooting]]
 
 ## Community
 
