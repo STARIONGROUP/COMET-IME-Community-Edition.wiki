@@ -13,7 +13,7 @@ A (pre)release of a Community Edition IME desktop application installer must be 
         > Please note that if AssemblyVersion and FileVersion are not upgraded, the installer decides not to overwrite an existing assembly that has the same version. If this is unintended, the IME may crash because of missing (referenced) assemblies. So update the version numbers for all plugins unless you're absolutely sure that the assembly and its referenced assemblies didn't change.
     - Installer (product.wxs and CDP4Addin.wxs)
 - Make sure that removed plugins and libraries are taken care of in the installer project. See [the installer page](Installer) for information on that.
-- Make sure the license.rtf file is correct. DevExpress libraries will be checked using Unit Tests, but the other (Nuget) libraries and their licenses should be checked. Also make sure copyright information is correct in license.rtf.
+- Make sure the license.rtf file is correct. DevExpress libraries will be checked using Unit Tests, but the other (Nuget) libraries and their licenses should be checked. Also make sure copyright information is correct in license.rtf. For example 2016-20?? in the text.
 - Commit and push to Development if needed.
 - Update master branch using the following commands:
   1. `git checkout master`
