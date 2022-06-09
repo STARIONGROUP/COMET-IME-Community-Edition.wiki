@@ -21,7 +21,7 @@ A (pre)release of a Community Edition IME desktop application installer must be 
   2. `git rebase development`
   3. `git push`
 - Unit test the master branch in Release mode.
-- Tag the commit with the new version (for example `6.1.0` or `6.2.0-RC1`) in Git Extensions.
+- Tag the commit with the new version (for example `6.1.0` or `6.2.0-RC1`) in Git Extensions (don't forget to push to origin).
 - Build both installers, for example by using the Batch Build option in Visual Studio.
 - Add the version numbers to the MSI installer files (for example, rename `COMETIME-CE.x64.msi` to `COMETIME-CE.x64-x.x.x.msi`, or `COMETIME-CE.x64-x.x.x-RCx.msi`)
 - Test both 32 bit and 64 bit installers in a non development environment (for example using HyperV)
