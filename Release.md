@@ -28,7 +28,7 @@ A (pre)release of a Community Edition IME desktop application installer must be 
 - Click on the release tab of the [IME Github page](https://github.com/RHEAGROUP/COMET-IME-Community-Edition) 
 - Click the `Draft new Release` button
 - Fill in all information; Look at the previous release for the latest way of doing this. Use the same tag as the tagged commit (for example `6.1.0` or `6.2.0-RC1`)
-- Upload the x86 and 64 bits versions of the installer**.
+- Upload the x86 and 64 bits versions of the installer (Files can be found in the Release folder located in the root folder of the IME solution).
 - Publish the release as Draft 
 - Test the basics of the installers: 
     - Installation itself
