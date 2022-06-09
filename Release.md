@@ -22,7 +22,7 @@ A (pre)release of a Community Edition IME desktop application installer must be 
   3. `git push`
 - Unit test the master branch in Release mode.
 - Tag the commit with the new version (for example `6.1.0` or `6.2.0-RC1`) in Git Extensions (don't forget to push to origin).
-- Build both installers, for example by using the Batch Build option in Visual Studio.
+- Build both installers by using Release.Bat in the root of the IME solution (for example, release.bat 9.2.0-RC5).
 - Add the version numbers to the MSI installer files (for example, rename `COMETIME-CE.x64.msi` to `COMETIME-CE.x64-x.x.x.msi`, or `COMETIME-CE.x64-x.x.x-RCx.msi`)
 - Test both 32 bit and 64 bit installers in a non development environment (for example using HyperV)
 - Click on the release tab of the [IME Github page](https://github.com/RHEAGROUP/COMET-IME-Community-Edition) 
