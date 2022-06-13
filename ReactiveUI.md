@@ -1,0 +1,39 @@
+- Remove ChangeTrackingEnabled = true
+- ReactiveCommandCreator
+- Simple subscription in ReactiveCommandCreator.Create instead of separate Subscription()
+- ReactiveCommand<Unit, Unit>
+- ReactiveCommand<T, Unit>
+- ReactiveList => Own implementation of several interfaces that wraps DynamicData
+
+Project file:
+- <TargetFramework>net6.0-windows</TargetFramework>
+- <UseWPF>true</UseWPF>
+- <UseWindowsForms>true</UseWindowsForms>
+- PackageReferences
+    <PackageReference Include="CDP4Common-CE" Version="9.0.0-750-PR236" />
+    <PackageReference Include="CDP4Dal-CE" Version="9.0.0-750-PR236" />
+    <PackageReference Include="CDP4JsonSerializer-CE" Version="9.0.0-750-PR236" />
+    <PackageReference Include="CDP4RequirementsVerification-CE" Version="9.0.0-750-PR236" />
+    <PackageReference Include="CommonServiceLocator" Version="2.0.5" />
+    <PackageReference Include="DevExpress.WindowsDesktop.CodeParser" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Data" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.DataDesktop" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Images" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Mvvm" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Wpf" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Wpf.Themes.Seven" Version="20.2.11" />
+    <PackageReference Include="ExceptionReporter" Version="5.0.0" />
+    <PackageReference Include="Handlebars.Net" Version="2.0.2" />
+    <PackageReference Include="System.Management" Version="6.0.0" />
+    <PackageReference Include="System.Resources.Extensions" Version="6.0.0" />
+    <PackageReference Include="ReactiveUI" Version="18.0.10" />
+    <PackageReference Include="System.ComponentModel.Composition" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.39" />
+
+    <PackageReference Include="ReactiveUI.WPF" Version="18.0.10" />
+    or
+    <PackageReference Include="reactiveui" Version="18.0.10" />
+
+- Remove **<Reference Include="** legacy stuff
+- Remove Compile (xaml) statements
+
