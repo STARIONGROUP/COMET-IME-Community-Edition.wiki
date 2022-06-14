@@ -8,6 +8,10 @@
 - `using CDP4Composition.Mvvm;`
 - Execute synchronous: `menuItemToRemove.ClosePanelsCommand.Execute(null);` => `((ICommand)menuItemToRemove.ClosePanelsCommand).Execute(default);` including extra namespace `using System.Windows.Input;`
 
+
+`System.Windows.Interactivity` not available anymore => behavior in XAML =>  `xmlns:b="http://schemas.microsoft.com/xaml/behaviors"`
+
+
 Project file:
 - <TargetFramework>net6.0-windows</TargetFramework>
 - <UseWPF>true</UseWPF>
