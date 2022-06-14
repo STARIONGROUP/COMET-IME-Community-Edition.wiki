@@ -1,9 +1,11 @@
-- Remove ChangeTrackingEnabled = true
+- Remove `ChangeTrackingEnabled = true`. Suspend notifications was not implemented anywhere and works differently in DynamicData.
 - ReactiveCommandCreator
 - Simple subscription in ReactiveCommandCreator.Create instead of separate Subscription()
-- ReactiveCommand<Unit, Unit>
+- `ReactiveCommand<object>` => `ReactiveCommand<Unit, Unit>`
 - ReactiveCommand<T, Unit>
 - ReactiveList => Own implementation of several interfaces that wraps DynamicData
+- `using Microsoft.Practices.ServiceLocation;` => `using CommonServiceLocator;`
+- `using CDP4Composition.Mvvm;`
 
 Project file:
 - <TargetFramework>net6.0-windows</TargetFramework>
