@@ -40,4 +40,4 @@ Project file:
 - Remove **<Reference Include="** legacy stuff
 - Remove Compile (xaml) statements
 
-- For (DAL) plugins: be sure to exclude runtime Assets for assemblies referenced by Nuget packages that result in assemblies being written to Plugin\*pluginname* folder. also use `<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>`
+- For (DAL) plugins: be sure to exclude runtime Assets for assemblies referenced by Nuget packages that result in assemblies being written to Plugin\*pluginname* folder. also use `<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>` for IDal related plugins.
