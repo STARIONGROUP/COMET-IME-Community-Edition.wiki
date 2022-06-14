@@ -6,6 +6,7 @@
 - ReactiveList => Own implementation of several interfaces that wraps DynamicData
 - `using Microsoft.Practices.ServiceLocation;` => `using CommonServiceLocator;`
 - `using CDP4Composition.Mvvm;`
+- Execute synchronous: `menuItemToRemove.ClosePanelsCommand.Execute(null);` => `((ICommand)menuItemToRemove.ClosePanelsCommand).Execute(default);` including extra namespace `using System.Windows.Input;`
 
 Project file:
 - <TargetFramework>net6.0-windows</TargetFramework>
