@@ -17,6 +17,9 @@ Execute a command in unit tests:
 Checking CanExecute in unit tests:
 `Assert.IsFalse(vm.OkCommand.CanExecute(null));` => `Assert.IsFalse(((ICommand)vm.OkCommand).CanExecute(null));`
 
+Checking DoesNotThrow in unit tests:
+`Assert.DoesNotThrow(() => configViewModel.CloseCommand.Execute())` => `Assert.DoesNotThrowAsync(async () => await configViewModel.CloseCommand.Execute());`
+
 Project file:
 - <TargetFramework>net6.0-windows</TargetFramework>
 - <UseWPF>true</UseWPF>
