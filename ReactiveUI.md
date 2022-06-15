@@ -25,7 +25,8 @@ Checking if ThrownExceptions works:
 You need to use `Observable.Return(Unit.Default).InvokeCommand(this.viewmodel.OkCommand);` as performing Execute bypasses all internal ReactiveUI logic (like the CanExecute logic) and now also the ThrownExcpetions system that should "swallow" errors and continue.
 See also: https://github.com/reactiveui/ReactiveUI/issues/1356
 
-
+Tests that already use .Execute(someParameter) will build, but probably fail during Execution.
+Method should be an `async Task` and the `await` statement should be added: `await viewmodel.SelectAllCommand.Execute(true);`
 
 Project file:
 - <TargetFramework>net6.0-windows</TargetFramework>
