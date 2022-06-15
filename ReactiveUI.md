@@ -11,6 +11,11 @@
 
 `System.Windows.Interactivity` not available anymore => behavior in XAML =>  `xmlns:b="http://schemas.microsoft.com/xaml/behaviors"`
 
+Execute a command in unit tests:
+`vm.CancelCommand.Execute(null);` => `await vm.CancelCommand.Execute();`
+
+Checking CanExecute in unit tests:
+`Assert.IsFalse(vm.OkCommand.CanExecute(null));` => `Assert.IsFalse(((ICommand)vm.OkCommand).CanExecute(null));`
 
 Project file:
 - <TargetFramework>net6.0-windows</TargetFramework>
