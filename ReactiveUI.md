@@ -20,6 +20,13 @@ Checking CanExecute in unit tests:
 Checking DoesNotThrow in unit tests:
 `Assert.DoesNotThrow(() => configViewModel.CloseCommand.Execute())` => `Assert.DoesNotThrowAsync(async () => await configViewModel.CloseCommand.Execute());`
 
+Checking if ThrownExceptions works:
+`await this.viewmodel.OkCommand.Execute()` does not work.
+You need to use `Observable.Return(Unit.Default).InvokeCommand(this.viewmodel.OkCommand);` as performing Execute bypasses all internal ReactiveUI logic (like the CanExecute logic) and now also the ThrownExcpetions system that should "swallow" errors and continue.
+See also: https://github.com/reactiveui/ReactiveUI/issues/1356
+
+
+
 Project file:
 - <TargetFramework>net6.0-windows</TargetFramework>
 - <UseWPF>true</UseWPF>
