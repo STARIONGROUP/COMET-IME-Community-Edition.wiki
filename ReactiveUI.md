@@ -1,13 +1,13 @@
+- using `CDP4Composition.Mvvm;` where ReactiveList is being used. Maybe remove `using ReactiveUI;` because it might not be necessary anymore.
+- `using System.Windows.Interactivity;` to `using Microsoft.Xaml.Behaviors;`
+- `using Microsoft.Practices.ServiceLocation;` to `using CommonServiceLocator;`
 - Remove `ChangeTrackingEnabled = true`. Suspend notifications was not implemented anywhere and works differently in DynamicData.
 - ReactiveCommandCreator
 - Simple subscription in ReactiveCommandCreator.Create instead of separate Subscription()
 - `ReactiveCommand<object>` => `ReactiveCommand<Unit, Unit>`
 - ReactiveCommand<T, Unit>
 - ReactiveList => Own implementation of several interfaces that wraps DynamicData
-- `using Microsoft.Practices.ServiceLocation;` => `using CommonServiceLocator;`
-- `using CDP4Composition.Mvvm;`
 - Execute synchronous: `menuItemToRemove.ClosePanelsCommand.Execute(null);` => `((ICommand)menuItemToRemove.ClosePanelsCommand).Execute(default);` including extra namespace `using System.Windows.Input;`
-
 
 `System.Windows.Interactivity` not available anymore => behavior in XAML =>  `xmlns:b="http://schemas.microsoft.com/xaml/behaviors"`
 
@@ -22,7 +22,7 @@ Checking DoesNotThrow in unit tests:
 
 Checking if ThrownExceptions works:
 `await this.viewmodel.OkCommand.Execute()` does not work.
-You need to use `Observable.Return(Unit.Default).InvokeCommand(this.viewmodel.OkCommand);` as performing Execute bypasses all internal ReactiveUI logic (like the CanExecute logic) and now also the ThrownExcpetions system that should "swallow" errors and continue.
+You need to use `Observable.Return(Unit.Default).InvokeCommand(this.viewmodel.OkCommand);` as performing Execute bypasses all internal ReactiveUI logic (like the CanExecute logic) and now also the ThrownExceptions system that should "swallow" errors and continue.
 See also: https://github.com/reactiveui/ReactiveUI/issues/1356
 
 Tests that already use .Execute(someParameter) will build, but probably fail during Execution.
@@ -57,7 +57,7 @@ Project file:
     or
     <PackageReference Include="reactiveui" Version="18.0.10" />
 
-- Remove **<Reference Include="** legacy stuff
+- Remove **<Reference Include="** Net Framework legacy stuff
 - Remove Compile (xaml) statements
 
 - For (DAL) plugins: be sure to exclude runtime Assets for assemblies referenced by Nuget packages that result in assemblies being written to Plugin\*pluginname* folder. also use `<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>` for IDal related plugins.
