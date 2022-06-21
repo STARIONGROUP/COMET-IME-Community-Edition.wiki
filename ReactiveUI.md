@@ -78,23 +78,31 @@ Upgrade Reactive packages. Use `ReactiveUI.WPF` if UI components are implemented
 ## The code conversion
 Start with building the project
 Rebuilding and fixing errors until no errors were found is a good first step to start the conversion.
+Also we recommend using ReSharper during the manual conversion, as it helps to fix a lot of things, like using statements, super easy and fast.
 
 Steps you will have to take during conversion are:
 
-- We implemented our own version of ReactiveList in the CDP4Composition.Mvvm namespace. As a result we need to be sure that `using CDP4Composition.Mvvm;` is present in all code files that references ReactiveList. After adding that using statement, you might be able to remove the `using ReactiveUI;` statement, as it might not be used anymore.
-- Replace `using System.Windows.Interactivity;` with `using Microsoft.Xaml.Behaviors;` in all code files.
+
+- We implemented our own version of ReactiveList, using `DynamicData`, in the CDP4Composition.Mvvm namespace. As a result we need to be sure that `using CDP4Composition.Mvvm;` is present in all code files that references ReactiveList. After adding that using statement, you might be able to remove the `using ReactiveUI;` statement, as it might not be used anymore.
+
+- Replace `using System.Windows.Interactivity;` with `using Microsoft.Xaml.Behaviors;` in all code files. For XAML files that use interactivity/behaviors the reference should be updated. Please use Resharper's suggestions for that as it is the fastest way. `xmlns:b="http://schemas.microsoft.com/xaml/behaviors"`. Be sure to remove the old reference (`xmlns:i=.....").
+
+
 - Replace `using Microsoft.Practices.ServiceLocation;` with `using CommonServiceLocator;` in all code files.
+
 - Remove All `ChangeTrackingEnabled = true` statements, because we did not use the concept behind it. If we need it in the future, we cannot implement it the way it was implemented before as suspending notifications is implemented differently in DynamicData.
+
 - All ReactiveCommands need to be changed manually, as they all need to have two generic types instead of one. So a normal ReactiveCommand usage (`ReactiveCommand<object>`) that is not using a specific input parameter, needs to become a ```ReactiveCommand<Unit, Unit>```.
 A ReactiveCommand that does use an input parameter, for example OpenSelectIterationsCommand in ShellViewModel.cs, has to be changed to ```ReactiveCommand<T, Unit>```. So the OpenSelectIterationsCommand in ShellViewModel.cs becomes a `ReactiveCommand<ISession, Unit>`.
+
 - Every ReactiveCommand should be instanciated using the `ReactiveCommandCreator`. This wrapper class makes sure that minor changes in the ReactiveUI API can be fixed more easily.
-- Before we needed to create a ReactiveCommand and Subscribe to it using a separate call to its `Subscribe()` method, that returns an `IDisposable` that might be needed to be manually disposed, which we almost never did. in This can be done in a single call to `ReactiveCommandCreator.Create` as we can add the Subscription as a parameter to that method call.
-- `ReactiveCommand<object>` => `ReactiveCommand<Unit, Unit>`
-- ReactiveCommand<T, Unit>
-- ReactiveList => Own implementation of several interfaces that wraps DynamicData
+
+- Before, we needed to create a ReactiveCommand and Subscribe to it using a separate call to its `Subscribe()` method, that returns an `IDisposable` that might be needed to be manually disposed, which we almost never did. in This can be done in a single call to `ReactiveCommandCreator.Create` as we can add the Subscription as a parameter to that method call.
+
+`
+
 - Execute synchronous: `menuItemToRemove.ClosePanelsCommand.Execute(null);` => `((ICommand)menuItemToRemove.ClosePanelsCommand).Execute(default);` including extra namespace `using System.Windows.Input;`
 
-`System.Windows.Interactivity` not available anymore => behavior in XAML =>  `xmlns:b="http://schemas.microsoft.com/xaml/behaviors"`
 
 Execute a command in unit tests:
 `vm.CancelCommand.Execute(null);` => `await vm.CancelCommand.Execute();`
