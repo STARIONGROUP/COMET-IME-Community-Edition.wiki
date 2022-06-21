@@ -97,27 +97,24 @@ A ReactiveCommand that does use an input parameter, for example OpenSelectIterat
 
 - Every ReactiveCommand should be instanciated using the `ReactiveCommandCreator`. This wrapper class makes sure that minor changes in the ReactiveUI API can be fixed more easily.
 
-- Before, we needed to create a ReactiveCommand and Subscribe to it using a separate call to its `Subscribe()` method, that returns an `IDisposable` that might be needed to be manually disposed, which we almost never did. in This can be done in a single call to `ReactiveCommandCreator.Create` as we can add the Subscription as a parameter to that method call.
-
-`
-
-- Execute synchronous: `menuItemToRemove.ClosePanelsCommand.Execute(null);` => `((ICommand)menuItemToRemove.ClosePanelsCommand).Execute(default);` including extra namespace `using System.Windows.Input;`
+- Before, we needed to create a ReactiveCommand and Subscribe to it using a separate call to its `Subscribe()` method, that returned an `IDisposable` that officially needed to be manually disposed, which we almost never did. Now this can be done in a single call to `ReactiveCommandCreator.Create` as we can add the Subscription as a parameter to that method call. 
 
 
-Execute a command in unit tests:
-`vm.CancelCommand.Execute(null);` => `await vm.CancelCommand.Execute();`
+### Unit tests
+- If you want to execute a command synchronously, cast the command to an ICommand, as this is the correct Execute overload: `menuItemToRemove.ClosePanelsCommand.Execute(null);` => `((ICommand)menuItemToRemove.ClosePanelsCommand).Execute(default);` and Add an extra namespace `using System.Windows.Input;`
 
-Checking CanExecute in unit tests:
-`Assert.IsFalse(vm.OkCommand.CanExecute(null));` => `Assert.IsFalse(((ICommand)vm.OkCommand).CanExecute(null));`
+- Execute a command in unit tests should be done asynchronously by default:
+`vm.CancelCommand.Execute(null);` => `await vm.CancelCommand.Execute();` Also be sure that the unit test itself becomes an `async Task` instead of a `void`.
 
-Checking DoesNotThrow in unit tests:
-`Assert.DoesNotThrow(() => configViewModel.CloseCommand.Execute())` => `Assert.DoesNotThrowAsync(async () => await configViewModel.CloseCommand.Execute());`
+- Checking CanExecute in unit tests can only be done via the (synchronous) ICommand interface. We need to cast the command to an ICommand to do this:
+`Assert.IsFalse(vm.OkCommand.CanExecute(null));` should become `Assert.IsFalse(((ICommand)vm.OkCommand).CanExecute(null));`
 
-Checking if ThrownExceptions works:
-`await this.viewmodel.OkCommand.Execute()` does not work.
-You need to use `Observable.Return(Unit.Default).InvokeCommand(this.viewmodel.OkCommand);` as performing Execute bypasses all internal ReactiveUI logic (like the CanExecute logic) and now also the ThrownExceptions system that should "swallow" errors and continue.
+- Checking DoesNotThrow in unit tests needs to be done asynchronous by default:
+`Assert.DoesNotThrow(() => configViewModel.CloseCommand.Execute())` should become `Assert.DoesNotThrowAsync(async () => await configViewModel.CloseCommand.Execute());`
+
+- Sometimes we implement `ThrownExceptions()` on an IObservable, that handles all errors in a Reactive pipeline. When we use that in a unit test, using `await this.viewmodel.OkCommand.Execute()` the unit test will now fail.
+We need to use `Observable.Return(Unit.Default).InvokeCommand(this.viewmodel.OkCommand);` as calling the `Execute` method now bypasses all internal ReactiveUI logic (like the CanExecute logic) and also the ThrownExceptions system that "swallowed" errors before.
 See also: https://github.com/reactiveui/ReactiveUI/issues/1356
 
-Tests that already use .Execute(someParameter) will build, but probably fail during Execution.
-Method should be an `async Task` and the `await` statement should be added: `await viewmodel.SelectAllCommand.Execute(true);`
+- Tests that already use .Execute(someParameter) will build without errors, but will probably fail during Execution. These tests should become  `async Task`s and the `await` statement should be added: `await viewmodel.SelectAllCommand.Execute(someParameter);`
 
