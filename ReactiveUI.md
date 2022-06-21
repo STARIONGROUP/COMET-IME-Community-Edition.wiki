@@ -64,7 +64,7 @@ Upgrade Reactive packages. Use `ReactiveUI.WPF` if UI components are implemented
 ```xml
     <PackageReference Include="ReactiveUI.WPF" Version="18.0.10" />
 ```
-    or
+or
 ```xml
     <PackageReference Include="reactiveui" Version="18.0.10" />
 ```
