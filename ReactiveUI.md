@@ -29,10 +29,11 @@ Tests that already use .Execute(someParameter) will build, but probably fail dur
 Method should be an `async Task` and the `await` statement should be added: `await viewmodel.SelectAllCommand.Execute(true);`
 
 Project file:
-- <TargetFramework>net6.0-windows</TargetFramework>
-- <UseWPF>true</UseWPF>
-- <UseWindowsForms>true</UseWindowsForms>
-- PackageReferences
+```
+<TargetFramework>net6.0-windows</TargetFramework>
+<UseWPF>true</UseWPF>
+<UseWindowsForms>true</UseWindowsForms>
+PackageReferences
     <PackageReference Include="CDP4Common-CE" Version="9.0.0-750-PR236" />
     <PackageReference Include="CDP4Dal-CE" Version="9.0.0-750-PR236" />
     <PackageReference Include="CDP4JsonSerializer-CE" Version="9.0.0-750-PR236" />
@@ -56,6 +57,7 @@ Project file:
     <PackageReference Include="ReactiveUI.WPF" Version="18.0.10" />
     or
     <PackageReference Include="reactiveui" Version="18.0.10" />
+```
 
 - Remove **<Reference Include="** Net Framework legacy stuff
 - Remove Compile (xaml) statements
