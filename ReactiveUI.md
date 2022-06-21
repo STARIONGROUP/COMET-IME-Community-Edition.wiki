@@ -1,9 +1,94 @@
-- using `CDP4Composition.Mvvm;` where ReactiveList is being used. Maybe remove `using ReactiveUI;` because it might not be necessary anymore.
-- `using System.Windows.Interactivity;` to `using Microsoft.Xaml.Behaviors;`
-- `using Microsoft.Practices.ServiceLocation;` to `using CommonServiceLocator;`
-- Remove `ChangeTrackingEnabled = true`. Suspend notifications was not implemented anywhere and works differently in DynamicData.
-- ReactiveCommandCreator
-- Simple subscription in ReactiveCommandCreator.Create instead of separate Subscription()
+## Conversion from Net Framework to Net 6
+
+### Update *.csproj file
+Start with updating the project file.
+File to use as an example are `CDP4Composition.csproj` for normal projects, `CDP4ServicesDal.csproj` for Dal plugins and `EngineeringModel.csproj` for normal plugins.
+
+
+Change the Target framework version
+```xml
+<TargetFramework>net6.0-windows</TargetFramework>
+```
+
+Add Windows Desktop indications, so that WPF and also WindowsForms frameworks are available at runtime.
+```xml
+<UseWPF>true</UseWPF>
+<UseWindowsForms>true</UseWindowsForms>
+```
+
+Upgrade COMET SDK versions
+```xml
+PackageReferences
+    <PackageReference Include="CDP4Common-CE" Version="9.0.0-750-PR236" />
+    <PackageReference Include="CDP4Dal-CE" Version="9.0.0-750-PR236" />
+    <PackageReference Include="CDP4JsonSerializer-CE" Version="9.0.0-750-PR236" />
+    <PackageReference Include="CDP4RequirementsVerification-CE" Version="9.0.0-750-PR236" />
+```
+
+Upgrade the CommonServiceLocator to use version 2.0.5
+```xml
+    <PackageReference Include="CommonServiceLocator" Version="2.0.5" />
+```
+
+Upgrade the DevExpress packages to use the NetStandard ones. Also install the latest version
+```xml
+    <PackageReference Include="DevExpress.WindowsDesktop.CodeParser" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Data" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.DataDesktop" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Images" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Mvvm" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Wpf" Version="20.2.11" />
+    <PackageReference Include="DevExpress.WindowsDesktop.Wpf.Themes.Seven" Version="20.2.11" />
+```
+
+
+Exception reporter and MarkDown.Xaml don't work, but for now convert to the latest version:
+```xml
+    <PackageReference Include="ExceptionReporter" Version="5.0.0" />
+    <PackageReference Include="Handlebars.Net" Version="2.0.2" />
+```
+
+
+Add System.ComponentModel.Composition
+```xml
+    <PackageReference Include="System.ComponentModel.Composition" Version="6.0.0" />
+```
+
+
+The Interactivity library has been implemented in a new package
+```xml
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.39" />
+```
+
+Upgrade Reactive packages. Use `ReactiveUI.WPF` if UI components are implemented in a library and use `reactiveui` for all other projects that need Reactive parts.
+```xml
+    <PackageReference Include="ReactiveUI.WPF" Version="18.0.10" />
+```
+    or
+```xml
+    <PackageReference Include="reactiveui" Version="18.0.10" />
+```
+
+- Remove **<Reference Include="** Net Framework legacy ItemGroups
+- Remove Compile (xaml) ItemGroups
+
+- For (DAL) plugins: be sure to exclude runtime Assets for assemblies referenced by Nuget packages that result in assemblies being written to Plugin\*pluginname* folder. Also use `<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>` for IDal related plugins.
+
+
+## The code conversion
+Start with building the project
+Rebuilding and fixing errors until no errors were found is a good first step to start the conversion.
+
+Steps you will have to take during conversion are:
+
+- We implemented our own version of ReactiveList in the CDP4Composition.Mvvm namespace. As a result we need to be sure that `using CDP4Composition.Mvvm;` is present in all code files that references ReactiveList. After adding that using statement, you might be able to remove the `using ReactiveUI;` statement, as it might not be used anymore.
+- Replace `using System.Windows.Interactivity;` with `using Microsoft.Xaml.Behaviors;` in all code files.
+- Replace `using Microsoft.Practices.ServiceLocation;` with `using CommonServiceLocator;` in all code files.
+- Remove All `ChangeTrackingEnabled = true` statements, because we did not use the concept behind it. If we need it in the future, we cannot implement it the way it was implemented before as suspending notifications is implemented differently in DynamicData.
+- All ReactiveCommands need to be changed manually, as they all need to have two generic types instead of one. So a normal ReactiveCommand usage (`ReactiveCommand<object>`) that is not using a specific input parameter, needs to become a ```ReactiveCommand<Unit, Unit>```.
+A ReactiveCommand that does use an input parameter, for example OpenSelectIterationsCommand in ShellViewModel.cs, has to be changed to ```ReactiveCommand<T, Unit>```. So the OpenSelectIterationsCommand in ShellViewModel.cs becomes a `ReactiveCommand<ISession, Unit>`.
+- Every ReactiveCommand should be instanciated using the `ReactiveCommandCreator`. This wrapper class makes sure that minor changes in the ReactiveUI API can be fixed more easily.
+- Before we needed to create a ReactiveCommand and Subscribe to it using a separate call to its `Subscribe()` method, that returns an `IDisposable` that might be needed to be manually disposed, which we almost never did. in This can be done in a single call to `ReactiveCommandCreator.Create` as we can add the Subscription as a parameter to that method call.
 - `ReactiveCommand<object>` => `ReactiveCommand<Unit, Unit>`
 - ReactiveCommand<T, Unit>
 - ReactiveList => Own implementation of several interfaces that wraps DynamicData
@@ -28,38 +113,3 @@ See also: https://github.com/reactiveui/ReactiveUI/issues/1356
 Tests that already use .Execute(someParameter) will build, but probably fail during Execution.
 Method should be an `async Task` and the `await` statement should be added: `await viewmodel.SelectAllCommand.Execute(true);`
 
-Project file:
-```
-<TargetFramework>net6.0-windows</TargetFramework>
-<UseWPF>true</UseWPF>
-<UseWindowsForms>true</UseWindowsForms>
-PackageReferences
-    <PackageReference Include="CDP4Common-CE" Version="9.0.0-750-PR236" />
-    <PackageReference Include="CDP4Dal-CE" Version="9.0.0-750-PR236" />
-    <PackageReference Include="CDP4JsonSerializer-CE" Version="9.0.0-750-PR236" />
-    <PackageReference Include="CDP4RequirementsVerification-CE" Version="9.0.0-750-PR236" />
-    <PackageReference Include="CommonServiceLocator" Version="2.0.5" />
-    <PackageReference Include="DevExpress.WindowsDesktop.CodeParser" Version="20.2.11" />
-    <PackageReference Include="DevExpress.WindowsDesktop.Data" Version="20.2.11" />
-    <PackageReference Include="DevExpress.WindowsDesktop.DataDesktop" Version="20.2.11" />
-    <PackageReference Include="DevExpress.WindowsDesktop.Images" Version="20.2.11" />
-    <PackageReference Include="DevExpress.WindowsDesktop.Mvvm" Version="20.2.11" />
-    <PackageReference Include="DevExpress.WindowsDesktop.Wpf" Version="20.2.11" />
-    <PackageReference Include="DevExpress.WindowsDesktop.Wpf.Themes.Seven" Version="20.2.11" />
-    <PackageReference Include="ExceptionReporter" Version="5.0.0" />
-    <PackageReference Include="Handlebars.Net" Version="2.0.2" />
-    <PackageReference Include="System.Management" Version="6.0.0" />
-    <PackageReference Include="System.Resources.Extensions" Version="6.0.0" />
-    <PackageReference Include="ReactiveUI" Version="18.0.10" />
-    <PackageReference Include="System.ComponentModel.Composition" Version="6.0.0" />
-    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.39" />
-
-    <PackageReference Include="ReactiveUI.WPF" Version="18.0.10" />
-    or
-    <PackageReference Include="reactiveui" Version="18.0.10" />
-```
-
-- Remove **<Reference Include="** Net Framework legacy stuff
-- Remove Compile (xaml) statements
-
-- For (DAL) plugins: be sure to exclude runtime Assets for assemblies referenced by Nuget packages that result in assemblies being written to Plugin\*pluginname* folder. also use `<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>` for IDal related plugins.
