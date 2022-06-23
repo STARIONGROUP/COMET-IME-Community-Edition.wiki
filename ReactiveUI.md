@@ -85,7 +85,7 @@ Steps you will have to take during conversion are:
 
 - We implemented our own version of ReactiveList, using `DynamicData`, in the CDP4Composition.Mvvm namespace. As a result we need to be sure that `using CDP4Composition.Mvvm;` is present in all code files that references ReactiveList. After adding that using statement, you might be able to remove the `using ReactiveUI;` statement, as it might not be used anymore.
 
-- Specifically for ReactiveLists that handle **ItemChanged **observables, we created a `TrackedReactiveList`. It listens to changes on objects **in** the list, so the list's generic type needs to implement INotifyPropertyChanged.
+- Specifically for ReactiveLists that handle **ItemChanged** observables, we created a `TrackedReactiveList`. It listens to changes on objects **in** the list, so the list's generic type needs to implement INotifyPropertyChanged.
 
 - Replace `using System.Windows.Interactivity;` with `using Microsoft.Xaml.Behaviors;` in all code files. For XAML files that use interactivity/behaviors the reference should be updated. Please use Resharper's suggestions for that as it is the fastest way. `xmlns:b="http://schemas.microsoft.com/xaml/behaviors"`. Be sure to remove the old reference (`xmlns:i=.....").
 
