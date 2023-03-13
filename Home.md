@@ -34,6 +34,8 @@ The COMET-IME shell, excel integration and the various plugins contained in the 
 
 [[Documentation]]
 
+[[Troubleshooting]]
+
 ## Community
 
   - [[COMET tag|https://stackoverflow.com/questions/tagged/COMET]] on Stack Overflow for question / answers
