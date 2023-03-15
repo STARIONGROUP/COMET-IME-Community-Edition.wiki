@@ -29,6 +29,7 @@ A (pre)release of a Community Edition IME desktop application installer must be 
 - Click the `Draft new Release` button
 - Fill in all information; Look at the previous release for the latest way of doing this. Use the same tag as the tagged commit (for example `6.1.0` or `6.2.0-RC1`)
 - Sign the Installers with the RHEA hardware key
+   - make sure you know the signing password
    - make sure that Signing functionality from Windows 10 SDK is installed
    - `<path to SignTool>\SignTool sign /n "RHEA System" /td sha256 /fd sha256 "<Path to MSI>\COMET-CE.x64_x.y.z.msi" `
    - `<path to SignTool>\SignTool sign /n "RHEA System" /td sha256 /fd sha256 "<Path to MSI>\COMET-CE.x86_x.y.z.msi" `
