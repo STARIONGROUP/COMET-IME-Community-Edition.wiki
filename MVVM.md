@@ -1,20 +1,20 @@
 # Introduction
 
-COMET implements it's own MVVM framework which is built on top of the popular [ReactiveUI](https://reactiveui.net/) framework. The [Managed Extensibility Framewok](https://docs.microsoft.com/en-us/dotnet/framework/mef/) (MEF) is for Dependecny Injection. The [COMET Message Bus](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/CDPMessageBus.cs) is used to notify the framework of changes, primarily changes on model classes. 
+CDP4-COMET implements it's own MVVM framework which is built on top of the popular [ReactiveUI](https://reactiveui.net/) framework. The [Managed Extensibility Framewok](https://docs.microsoft.com/en-us/dotnet/framework/mef/) (MEF) is for Dependecny Injection. The [COMET Message Bus](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/CDPMessageBus.cs) is used to notify the framework of changes, primarily changes on model classes. 
 
-> In order to work with the COMET MVVM framework it is neccesary to have a basic understanding of the MVVM design pattern, MEF and the ReactiveUI framework. Readers are invited to perform their own research on these topics.
+> In order to work with the CDP4-COMET MVVM framework it is neccesary to have a basic understanding of the MVVM design pattern, MEF and the ReactiveUI framework. Readers are invited to perform their own research on these topics.
 
-The COMET MVVM framework is based on the view-model first approach. In this approach, the View-Model is unaware of the View and the View is not responsible for creating or binding a View-Model to its DataContext. A View is constructed by the [[Navigation Service|Navigation#NavigationServices]] and the DataContext is set to the View-Model.
+The CDP4-COMET MVVM framework is based on the view-model first approach. In this approach, the View-Model is unaware of the View and the View is not responsible for creating or binding a View-Model to its DataContext. A View is constructed by the [[Navigation Service|Navigation#NavigationServices]] and the DataContext is set to the View-Model.
 
 # ViewModel Base Classes
 
-A view-model is used to represent a [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) from the [COMET Data Model](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/COMET-Data-Model). View-Model classes in the COMET MVVM framework need to derive from one the view-model base classes.
+A view-model is used to represent a [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs) from the [CDP4-COMET Data Model](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki/COMET-Data-Model). View-Model classes in the CDP4-COMET MVVM framework need to derive from one the view-model base classes.
 
 ## ViewModelBase
 
 The [ViewModelBase](https://github.com/RHEAGROUP/COMET-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/ViewModelBase.cs) is the base class for all view-model classes that represent a [Thing](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Common/Poco/Thing.cs). It derives from the [ReactiveObject](https://github.com/reactiveui/ReactiveUI/blob/master/src/ReactiveUI/ReactiveObject.cs) and implements the [IViewModelBase](https://github.com/RHEAGROUP/COMET-IME-Community-Edition/blob/master/CDP4Composition/Mvvm/IViewModelBase.cs) interface.
 
-The arguments of the view-model constructor are the `Thing` that is represented and the `ISession` the `Thing` *belongs* to. Each change to the thing, that originates from processing changes on a data-source and is sent via the [COMET Message Bus](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/CDPMessageBus.cs), is processed by the `ObjectChangeEventHandler` method that updates the `RevisionNumber` property. The `ObjectChangeEventHandler` method is virtual and can hence be overriden by derived classes. These overrides are used to update the properties of these derived classes. The `IsBusy` boolean property can be set to true or false and is used in the GUI to display an hour-glass or so-called `loading` dialog.
+The arguments of the view-model constructor are the `Thing` that is represented and the `ISession` the `Thing` *belongs* to. Each change to the thing, that originates from processing changes on a data-source and is sent via the [CDP4-COMET Message Bus](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/blob/master/CDP4Dal/CDPMessageBus.cs), is processed by the `ObjectChangeEventHandler` method that updates the `RevisionNumber` property. The `ObjectChangeEventHandler` method is virtual and can hence be overriden by derived classes. These overrides are used to update the properties of these derived classes. The `IsBusy` boolean property can be set to true or false and is used in the GUI to display an hour-glass or so-called `loading` dialog.
 
 ## DialogViewModelBase
 

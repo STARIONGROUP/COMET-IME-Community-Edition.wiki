@@ -13,8 +13,8 @@
 
 # Shell Applications
 
-1. [[COMET-IME Shell|COMET-IME-Shell]]
-1. [[COMET Addin Shell|COMET-Addin-Shell]]
+1. [[CDP4-COMET-IME Shell|COMET-IME-Shell]]
+1. [[CDP4-COMET Addin Shell|COMET-Addin-Shell]]
 
 # COMET Composition
 

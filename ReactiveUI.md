@@ -16,7 +16,7 @@ Add Windows Desktop indications, so that WPF and also WindowsForms frameworks ar
 <UseWindowsForms>true</UseWindowsForms>
 ```
 
-Upgrade COMET SDK versions
+Upgrade CDP4-COMET SDK versions
 ```xml
 PackageReferences
     <PackageReference Include="CDP4Common-CE" Version="9.0.0-750-PR236" />

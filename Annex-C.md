@@ -5,7 +5,7 @@
 * [[JSON REST API|Annex-C#json-rest-api]]
 * [[JSON Exchange File Format|Annex-C#file-based-exchange]]
 
-> COMET is fully compliant with the standard. The COMET-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The COMET Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api]], of which the [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) are an implementation. The [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange]].
+> CDP4-COMET is fully compliant with the standard. The CDP4-COMET-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The CDP4-COMET Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api]], of which the [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) are an implementation. The [CDP4-COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange]].
 
 ## JSON REST API
 

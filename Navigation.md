@@ -1,10 +1,10 @@
 # ViewModel first
 
-The COMET MVVM framework is based on the view-model first approach. View-Models are instianted in the application and later bound to a corresponding View. The different NavigationServices are responsible for constructing a View and properly setting the DataContext.
+The CDP4-COMET MVVM framework is based on the view-model first approach. View-Models are instianted in the application and later bound to a corresponding View. The different NavigationServices are responsible for constructing a View and properly setting the DataContext.
 
 # NavigationServices
 
-The COMET MVVM framework provides 3 NavigationServices to navigate or open specific kinds of viewmodel/view combinations.
+The CDP4-COMET MVVM framework provides 3 NavigationServices to navigate or open specific kinds of viewmodel/view combinations.
 
   - PanelNavigationService
   - ThingDialogNavigationService
@@ -53,7 +53,7 @@ When that happens, the logic of closing a panel will be the responsibility of an
 When this method is used and the view-model is already in the `PanelNavigationService`'s cache (`ViewModelViewPairs` property), then a `NavigationPanelEvent` will be sent to the `CDPMessageBus`. The other class will then be able to handle re-opening of the view.
 If the view-model is not found in the `PanelNavigationService`'s cache (`ViewModelViewPairs` property), then a normal `Open` action will be performed.
 
-The `PanelNavigationService` is populated at startup by MEF. All the COMET plugings are inspected for classes that implement `IPanelViewModel` and `IPanelView`. 
+The `PanelNavigationService` is populated at startup by MEF. All the CDP4-COMET plugings are inspected for classes that implement `IPanelViewModel` and `IPanelView`. 
 
 
 > More information coming soon

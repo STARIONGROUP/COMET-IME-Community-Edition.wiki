@@ -1,10 +1,10 @@
-## Visual Studio 2019
+## Visual Studio 2022
 
-The COMET-IME is developed using Visual Studio 2019.
+The CDP4-COMET-IME is developed using Visual Studio 2022.
 
 ## Nuget
 
-Nuget is used to manage the COMET-IME dependencies. These dependencies are available on [[nuget.org|https://www.nuget.org]]. The [COMET-SDK](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition), which is the foundation of the COMET-IME is available on nuget as well.
+Nuget is used to manage the CDP4-COMET-IME dependencies. These dependencies are available on [[nuget.org|https://www.nuget.org]]. The [CDP4-COMET-SDK](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition), which is the foundation of the CDP4-COMET-IME is available on nuget as well.
 
 ## DevExpress
 
@@ -12,7 +12,7 @@ Nuget is used to manage the COMET-IME dependencies. These dependencies are avail
 
 **Note 2: The DevExpress Component libraries must be installed using the DevExpress installer. This provides both design time editing capability in Visual Studio and registers the components in the GAC which is required for Addin development and debugging.**
 
-DevExpress is a commercial offering of UI controls. The COMET-IME makes use of the [DevExpress WPF UI Controls](https://www.devexpress.com/Products/NET/Controls/WPF/).
+DevExpress is a commercial offering of UI controls. The CDP4-COMET-IME makes use of the [DevExpress WPF UI Controls](https://www.devexpress.com/Products/NET/Controls/WPF/).
 
 Although, you need to add your devexpress nuget feed to your global (not solution!) Sources.
 
@@ -29,7 +29,7 @@ Although, you need to add your devexpress nuget feed to your global (not solutio
   </packageSources>
 </configuration>
 ```
-## COMET Addin Development
+## CDP4-COMET Addin Development
 
 In order to perform Addin development the following needs to be done:
 - Make sure the DevExpress components are installed using the DevExpress installer. This will place the components in the Global Assembly Cache (GAC) which is required for the Addin to function properly.
