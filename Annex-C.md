@@ -5,7 +5,7 @@
 * [[JSON REST API|Annex-C#json-rest-api]]
 * [[JSON Exchange File Format|Annex-C#file-based-exchange]]
 
-> CDP4-COMET is fully compliant with the standard. The CDP4-COMET-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The CDP4-COMET Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api]], of which the [COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) are an implementation. The [CDP4-COMET Web Services](https://github.com/RHEAGROUP/COMET-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange]].
+> CDP4-COMET is fully compliant with the standard. The CDP4-COMET-SDK can be used to create applications client and server side that implement the [[JSON REST API|Annex-C#json-rest-api]]. It also provides an implementation of to read from and write a file that conforms to the [[JSON Exchange File Format|Annex-C#file-based-exchange]]. The CDP4-COMET Desktop application can communicate with a [[JSON REST API|Annex-C#json-rest-api]], of which the [COMET Web Services](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition) are an implementation. The [CDP4-COMET Web Services](https://github.com/STARIONGROUP/COMET-WebServices-Community-Edition) can export data to a [[JSON Exchange File Format|Annex-C#file-based-exchange]] and can be seeded from a [[JSON Exchange File Format|Annex-C#file-based-exchange]].
 
 ## JSON REST API
 
@@ -17,12 +17,12 @@ In order to retrieve data from a server a GET request must be performed. A GET r
 
 | nr. | Method | Request | Notes |
 |---- | ------ | ----- | ------- |
-| [1] |  GET the singleton `SiteDirectory` object | http[s]://cdp4services-public.rheagroup.com/SiteDirectory[/*] | Specifying * is not mandatory but allowed and will return the same result |
-| [2] | GET the singleton `SiteDirectory` object specified by its unique identifier | http[s]://cdp4services-public.rheagroup.com/SiteDirectory/{iid} | The unique identifier can be retrieved using [1] | 
-| [3] | Get the email address of a person contained in the `SiteDirectory` | http[s]://cdp4services-public.rheagroup.com/SiteDirectory/{iid}/person/{iid}/email/{iid} | Note that `person` and `email` are all lower-case | 
-| [4] | Get all the email addresses of a person contained in the `SiteDirectory` | http[s]://cdp4services-public.rheagroup.com/SiteDirectory/{iid}/person/{iid}/email[/*] | the /* is not mandatory but allowed and will return the same result as when not provided | 
-| [5] | GET an `EngineeringModel` specified by its unique identifier | http[s]://cdp4services-public.rheagroup.com/EngineeringModel/{iid} | - | 
-| [6] | GET the `Iteration` object, specified by its unique identifier, that is contained by the specified `EngineeringModel` |  http[s]://cdp4services-public.rheagroup.com/EngineeringModel/{iid}/iteration/{iid} | Note that `iteration` is a property of the `EngineeringModel` and that it is provided with lower-case. | 
+| [1] |  GET the singleton `SiteDirectory` object | http[s]://cdp4services-public.cdp4.org/SiteDirectory[/*] | Specifying * is not mandatory but allowed and will return the same result |
+| [2] | GET the singleton `SiteDirectory` object specified by its unique identifier | http[s]://cdp4services-public.cdp4.org/SiteDirectory/{iid} | The unique identifier can be retrieved using [1] | 
+| [3] | Get the email address of a person contained in the `SiteDirectory` | http[s]://cdp4services-public.cdp4.org/SiteDirectory/{iid}/person/{iid}/email/{iid} | Note that `person` and `email` are all lower-case | 
+| [4] | Get all the email addresses of a person contained in the `SiteDirectory` | http[s]://cdp4services-public.cdp4.org/SiteDirectory/{iid}/person/{iid}/email[/*] | the /* is not mandatory but allowed and will return the same result as when not provided | 
+| [5] | GET an `EngineeringModel` specified by its unique identifier | http[s]://cdp4services-public.cdp4.org/EngineeringModel/{iid} | - | 
+| [6] | GET the `Iteration` object, specified by its unique identifier, that is contained by the specified `EngineeringModel` |  http[s]://cdp4services-public.cdp4.org/EngineeringModel/{iid}/iteration/{iid} | Note that `iteration` is a property of the `EngineeringModel` and that it is provided with lower-case. | 
 
 The result of a GET request is JSON array of JSON objects that represent ECSS-E-TM-10-25 Annex A objects. The `ClassKind` property of the `Thing` class denotes its type and is used for serialization and deserialization purposes.
 

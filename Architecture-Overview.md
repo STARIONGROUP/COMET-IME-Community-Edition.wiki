@@ -30,4 +30,4 @@ Each view model provides data from a model in a form that the view can easily co
 
 Model classes are non-visual classes that encapsulate the app's data. Therefore, the model can be thought of as representing the app's domain model, which usually includes a data model along with business and validation logic.
 
-The domain model of the CDP4-COMET is the [[ECSS-E-TM-10-25 Annex A|ECSS-E-TM-10-25A-Annex-A]] master model. The POCO classes represent the domain model and are exposed through the [COMET-SDK-Community-Edition](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition).
+The domain model of the CDP4-COMET is the [[ECSS-E-TM-10-25 Annex A|ECSS-E-TM-10-25A-Annex-A]] master model. The POCO classes represent the domain model and are exposed through the [COMET-SDK-Community-Edition](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition).

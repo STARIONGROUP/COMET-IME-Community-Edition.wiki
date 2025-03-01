@@ -4,7 +4,7 @@ The CDP4-COMET-IME is developed using Visual Studio 2022.
 
 ## Nuget
 
-Nuget is used to manage the CDP4-COMET-IME dependencies. These dependencies are available on [[nuget.org|https://www.nuget.org]]. The [CDP4-COMET-SDK](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition), which is the foundation of the CDP4-COMET-IME is available on nuget as well.
+Nuget is used to manage the CDP4-COMET-IME dependencies. These dependencies are available on [[nuget.org|https://www.nuget.org]]. The [CDP4-COMET-SDK](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition), which is the foundation of the CDP4-COMET-IME is available on nuget as well.
 
 ## DevExpress
 

@@ -28,7 +28,7 @@ The CDP4-COMET-IME CE is an implementation of the [[COMET Data Model]] which ext
 
 ###  License
 
-The CDP4-COMET-IME shell, excel integration and the various plugins contained in the CDP4-COMET-IME Community Edition are provided to the community under the [GNU General Public License](https://github.com/RHEAGROUP/COMET-IME-Community-Edition/blob/master/LICENSE).
+The CDP4-COMET-IME shell, excel integration and the various plugins contained in the CDP4-COMET-IME Community Edition are provided to the community under the [GNU General Public License](https://github.com/STARIONGROUP/COMET-IME-Community-Edition/blob/master/LICENSE).
 
 ## Documentation
 
@@ -45,7 +45,7 @@ The CDP4-COMET-IME shell, excel integration and the various plugins contained in
 ## Contributing
 
 * [[CLA]]
-* [How to contribute](https://github.com/RHEAGROUP/COMET-IME-Community-Edition/blob/master/.github/CONTRIBUTING.md)
+* [How to contribute](https://github.com/STARIONGROUP/COMET-IME-Community-Edition/blob/master/.github/CONTRIBUTING.md)
 
 ## Other Links
 
