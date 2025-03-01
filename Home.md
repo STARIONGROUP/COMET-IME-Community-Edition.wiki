@@ -1,6 +1,6 @@
 ## What is the CDP4-COMET-IME Community Edition
 
-CDP4-COMET is the RHEA Group Concurrent Design Solution that allows a team of engineers to perform Concurrent Design. Concurrent Design is a methodology that is applied to the design of complex multidisciplinary systems. Concurrent Design is a design approach in which all design disciplines and stakeholders are brought together to create an integrated design in a collaborative way of working. CDP4-COMET is used to collaboratively create a design that is shared by means of a central repository that is the single-source-of-truth. The CDP4-COMET-IME Community Edition is a desktop application and Microsoft Excel integration that is used by individual team members to contribute to the design of a Complex Multidisciplinary system.
+CDP4-COMET is the Starion Group Concurrent Design Solution that allows a team of engineers to perform Concurrent Design. Concurrent Design is a methodology that is applied to the design of complex multidisciplinary systems. Concurrent Design is a design approach in which all design disciplines and stakeholders are brought together to create an integrated design in a collaborative way of working. CDP4-COMET is used to collaboratively create a design that is shared by means of a central repository that is the single-source-of-truth. The CDP4-COMET-IME Community Edition is a desktop application and Microsoft Excel integration that is used by individual team members to contribute to the design of a Complex Multidisciplinary system.
 
 ### Plugins
 
@@ -39,7 +39,6 @@ The CDP4-COMET-IME shell, excel integration and the various plugins contained in
 ## Community
 
   - [[CDP4-COMET tag|https://stackoverflow.com/questions/tagged/COMET]] on Stack Overflow for question / answers
-  - [[CDP3 Youtube introduction | https://www.youtube.com/watch?v=cV8y-H23mUQ&t=31s]] for an introduction to CDP3
   - [[Concurrent Design at ESA | https://www.youtube.com/watch?v=RkKtHclOf68]] Massimo Bandecchi speaks about the work being done in ESA's Concurrent Design Facility (CDF).
 
 ## Contributing
@@ -49,6 +48,6 @@ The CDP4-COMET-IME shell, excel integration and the various plugins contained in
 
 ## Other Links
 
-* [[RHEA Group|https://www.rheagroup.com/cdp]]
+* [[Starion Group|https://www.stariongroup.eu/]]
 * [[ECSS-E-TM-10-25 on Wikipedia|https://en.wikipedia.org/wiki/ECSS-E-TM-10-25A]]
 * [[ESA CDF|http://www.esa.int/Our_Activities/Space_Engineering_Technology/CDF]]

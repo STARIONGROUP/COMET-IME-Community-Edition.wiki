@@ -4,7 +4,7 @@ Annex A of ECSS-E-TM-10-25 represents the formal _Data Model_ that can be used t
 
 ## CDP4-COMET-SDK
 
-The CDP4-COMET-SDK is a C# implementation of Annex A and Annex C. The majority of the code has been generated from the UML model using tools built in-house by the [RHEAGROUP](https://www.rheagroup.com). The UML model is not part of the repository; The CDP4-COMET-SDK is a transformation of the _Data Model_ into C# classes, as such, the UML model is not required to create software based on Annex A.
+The CDP4-COMET-SDK is a C# implementation of Annex A and Annex C. The majority of the code has been generated from the UML model using tools built in-house by the [STARIONGROUP](https://www.stariongroup.eu). The UML model is not part of the repository; The CDP4-COMET-SDK is a transformation of the _Data Model_ into C# classes, as such, the UML model is not required to create software based on Annex A.
 
 ## Data Model
 
