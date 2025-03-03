@@ -1,6 +1,15 @@
 ## Visual Studio 2022
 
-The CDP4-COMET-IME is developed using Visual Studio 2022.
+The CDP4-COMET-IME is developed using Visual Studio 2022 or Jetbrains Rider (both will work). Due to the fact that the Excel addin needs to be registered, Visual Studio and Rider need to be run as administrator.
+
+## Troubleshooting
+
+Sometimes the build fails. Please follow these steps:
+  - close Visual Studio or Rider (i mean, really close)
+  - execute the `RemoveObjAndBin.ps1` powershell script as administrator
+  - remove the contents of the `Debug` folder of the CDP4IME project
+  - in case the addin does not load in Excel, run the below `regasm` command
+  - reopen the solution and build (sometimes a second build is required as well)
 
 ## Nuget
 
