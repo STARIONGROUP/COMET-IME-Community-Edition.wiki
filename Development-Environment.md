@@ -2,6 +2,8 @@
 
 The CDP4-COMET-IME is developed using Visual Studio 2022 or Jetbrains Rider (both will work). Due to the fact that the Excel addin needs to be registered, Visual Studio and Rider need to be run as administrator.
 
+The installer depends on WIX and needs  [HeatWave for VS2022](https://marketplace.visualstudio.com/items?itemName=FireGiant.FireGiantHeatWaveDev17) to be installed.
+
 ## Troubleshooting
 
 Sometimes the build fails. Please follow these steps:

@@ -1,7 +1,8 @@
 ## Installer
 
-As of new version > 6.0.1 the Community Edition IME desktop application's installer is capable of upgrading existing installations.
-A few extra steps are necessary during development and especially during the creation of a new Release.
+The installer makes use of WIX. When using VS2022 the following extension needs to be installed: [HeatWave for VS2022](https://marketplace.visualstudio.com/items?itemName=FireGiant.FireGiantHeatWaveDev17)
+
+> As of new version > 6.0.1 the Community Edition IME desktop application's installer is capable of upgrading existing installations. A few extra steps are necessary during development and especially during the creation of a new Release.
 
 ### Specific upgrade changes in the installer:
 
