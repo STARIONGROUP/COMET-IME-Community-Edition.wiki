@@ -5,20 +5,20 @@ Data updates are performed using the MessageBus implementation of CDP4-COMET SDK
 - Refresh at specific intervals using the Auto Refresh options in the Session group of the Home menu tab.
 - When the user saves data to the CDP4-COMET Webserver
 
-##Refresh Button
+## Refresh Button
 When the user clicks on the refresh button in the Session group of the Home menu tab, the CDP4-COMET IME queries the CDP4-COMET Webserver to get all changes that were made after the last data load.
 
-##Reload All Data Button
+## Reload All Data Button
 When the user clicks on the Reload all data button, all data is queried from the CDP4-COMET Webserver and all data will be renewed
 
-##Refresh at specific intervals
+## Refresh at specific intervals
 When the user checks the checkbox to allow automatic refreshes for the selected Session, a timer will be created that will automatically query the CDP4-COMET webserver to retrieve data that was changed since the last time data was updated for the selected Session.
 
-##User saves data 
+## User saves data 
 When the user performs any data update, the CDP4-COMET Webserver will automatically retrieve all changes since the last time data was retieved from the server.
 
 
-#MessageBus
+# MessageBus
 Data updates visually are updated in the UI based on subscriptions to specific data changes, using the CDP4-COMET SDK's CDPMessageBus.
 After every Write or Read notifications (events) are pushed to the MessageBus.
 In the CDP4-COMET IME, subscriptions to these events are created that implement logic to be performed when a Thing, or Type of thing is changed.
