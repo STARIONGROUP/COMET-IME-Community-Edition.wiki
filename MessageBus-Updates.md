@@ -25,7 +25,7 @@ In the CDP4-COMET IME, subscriptions to these events are created that implement 
 Other, non data change notifications/events might also be subscribed to, like the SessionBeginUpdate and SessionEndUpdate events.
 These events could be used to bring the UI in a state where data changes can be handled to update the UI, without excessive repainting of the UI. Repainting is then only performed when all changes have been handled.
 
-##Changes outside the Begin-/EndUpdate mode
+## Changes outside the Begin-/EndUpdate mode
 A special edge case, when updating data in Begin-/End Data Update mode, comes from the nature of handling subscriptions to CDPMessageBus events in a WPF application environment. Typically handling of Subscriptions is done on the UI thread, which has its own implementation of the order in which subscriptions are handled.
 In general, every CDPMessageBus event has its own pipeline where all notifications are sent to.
 Every first notification is handled almost immediately when the notification is sent. After the first subscription has been handled, the UI thread pauses execution of other notifications that might have been sent and therefore queued to the specific pipeline.
